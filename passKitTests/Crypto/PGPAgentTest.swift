@@ -60,6 +60,22 @@ final class PGPAgentTest: XCTestCase {
         }
     }
 
+    func testMultiKeysEncryptForAllPublicKeys() throws {
+        try [
+            RSA2048_RSA4096,
+            ED25519_NISTP384,
+        ].forEach { testKeyInfo in
+            keychain.removeAllContent()
+            try importKeys(testKeyInfo.publicKeys, testKeyInfo.privateKeys)
+            try pgpAgent.initKeys()
+            let encryptedData = try pgpAgent.encrypt(plainData: testData)
+            // Every private key on its own must be able to decrypt the entry.
+            for id in testKeyInfo.fingerprints {
+                XCTAssertEqual(try pgpAgent.decrypt(encryptedData: encryptedData, keyID: id, requestPGPKeyPassphrase: requestPGPKeyPassphrase), testData)
+            }
+        }
+    }
+
     func testBasicEncryptDecrypt() throws {
         try [
             RSA2048,
