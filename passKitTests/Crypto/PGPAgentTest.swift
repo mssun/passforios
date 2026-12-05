@@ -60,6 +60,49 @@ final class PGPAgentTest: XCTestCase {
         }
     }
 
+    func testMultiKeysEncryptForAllPublicKeys() throws {
+        try [
+            RSA2048_RSA4096,
+            ED25519_NISTP384,
+        ].forEach { testKeyInfo in
+            keychain.removeAllContent()
+            try importKeys(testKeyInfo.publicKeys, testKeyInfo.privateKeys)
+            try pgpAgent.initKeys()
+            let encryptedData = try pgpAgent.encrypt(plainData: testData)
+            // Every private key on its own must be able to decrypt the entry.
+            for id in testKeyInfo.fingerprints {
+                XCTAssertEqual(try pgpAgent.decrypt(encryptedData: encryptedData, keyID: id, requestPGPKeyPassphrase: requestPGPKeyPassphrase), testData)
+            }
+        }
+    }
+
+    func testMultiKeysEncryptForGivenKeys() throws {
+        try importKeys(RSA2048_RSA4096.publicKeys, RSA2048_RSA4096.privateKeys)
+        try pgpAgent.initKeys()
+        let fingerprints = RSA2048_RSA4096.fingerprints
+
+        let encryptedForAll = try pgpAgent.encrypt(plainData: testData, keyIDs: fingerprints)
+        for id in fingerprints {
+            XCTAssertEqual(try pgpAgent.decrypt(encryptedData: encryptedForAll, keyID: id, requestPGPKeyPassphrase: requestPGPKeyPassphrase), testData)
+        }
+
+        let encryptedForFirst = try pgpAgent.encrypt(plainData: testData, keyIDs: [fingerprints[0]])
+        XCTAssertEqual(try pgpAgent.decrypt(encryptedData: encryptedForFirst, keyID: fingerprints[0], requestPGPKeyPassphrase: requestPGPKeyPassphrase), testData)
+        XCTAssertThrowsError(try pgpAgent.decrypt(encryptedData: encryptedForFirst, keyID: fingerprints[1], requestPGPKeyPassphrase: requestPGPKeyPassphrase))
+
+        // Decryption picks a key with an available private key.
+        XCTAssertEqual(try pgpAgent.decrypt(encryptedData: encryptedForAll, keyIDs: ["0123456789ABCDEF", fingerprints[1]], requestPGPKeyPassphrase: requestPGPKeyPassphrase), testData)
+    }
+
+    func testMultiKeysEncryptWithUnknownKey() throws {
+        try importKeys(RSA2048_RSA4096.publicKeys, RSA2048_RSA4096.privateKeys)
+        try pgpAgent.initKeys()
+
+        XCTAssertThrowsError(try pgpAgent.encrypt(plainData: testData, keyIDs: [RSA2048_RSA4096.fingerprints[0], "0123456789ABCDEF"])) {
+            XCTAssertEqual($0 as? AppError, AppError.pgpPublicKeyNotFound(keyID: "0123456789ABCDEF"))
+        }
+    }
+
     func testBasicEncryptDecrypt() throws {
         try [
             RSA2048,

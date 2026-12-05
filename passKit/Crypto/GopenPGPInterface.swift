@@ -107,25 +107,28 @@ struct GopenPGPInterface: PGPInterface {
         }
     }
 
-    func encrypt(plainData: Data, keyID: String?) throws -> Data {
-        let key: CryptoKey? = {
-            if let keyID {
-                return publicKeys.first(where: { key, _ in key.hasSuffix(keyID.lowercased()) })?.value
-            }
-            return publicKeys.first?.value
-        }()
+    func encrypt(plainData: Data, keyIDs: [String]?) throws -> Data {
+        // Without key IDs, encrypt for all known public keys (as GopenPGP v1 based versions did), so that
+        // the entry can be decrypted with any of the imported private keys.
+        let fingerprints = keyIDs.map { keyIDs in
+            Set(keyIDs.compactMap { keyID in publicKeys.keys.first { $0.hasSuffix(keyID.lowercased()) } })
+        } ?? Set(publicKeys.keys)
+        let keys = fingerprints.sorted().compactMap { publicKeys[$0] }
 
-        guard let publicKey = key else {
+        guard let firstKey = keys.first else {
             throw AppError.encryption
         }
 
         var error: NSError?
 
-        guard let keyRing = CryptoNewKeyRing(publicKey, &error) else {
+        guard let keyRing = CryptoNewKeyRing(firstKey, &error) else {
             guard error == nil else {
                 throw error!
             }
             throw AppError.encryption
+        }
+        for key in keys.dropFirst() {
+            try keyRing.add(key)
         }
 
         let encryptedData = try keyRing.encrypt(CryptoNewPlainMessage(plainData.mutable as Data), privateKey: nil)

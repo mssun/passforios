@@ -397,8 +397,8 @@ public class PasswordStore {
         let encryptedData = try Data(contentsOf: url)
         let data: Data? = try {
             if Defaults.isEnableGPGIDOn {
-                let keyID = keyID ?? findGPGID(from: url)
-                return try PGPAgent.shared.decrypt(encryptedData: encryptedData, keyID: keyID, requestPGPKeyPassphrase: requestPGPKeyPassphrase)
+                let keyIDs = keyID.map { [$0] } ?? findGPGID(from: url)
+                return try PGPAgent.shared.decrypt(encryptedData: encryptedData, keyIDs: keyIDs, requestPGPKeyPassphrase: requestPGPKeyPassphrase)
             }
             return try PGPAgent.shared.decrypt(encryptedData: encryptedData, requestPGPKeyPassphrase: requestPGPKeyPassphrase)
         }()
@@ -420,10 +420,9 @@ public class PasswordStore {
     }
 
     public func encrypt(password: Password, keyID: String? = nil) throws -> Data {
-        let encryptedDataPath = password.fileURL(in: storeURL)
-        let keyID = keyID ?? findGPGID(from: encryptedDataPath)
         if Defaults.isEnableGPGIDOn {
-            return try PGPAgent.shared.encrypt(plainData: password.plainData, keyID: keyID)
+            let keyIDs = keyID.map { [$0] } ?? findGPGID(from: password.fileURL(in: storeURL))
+            return try PGPAgent.shared.encrypt(plainData: password.plainData, keyIDs: keyIDs)
         }
         return try PGPAgent.shared.encrypt(plainData: password.plainData)
     }
@@ -469,13 +468,17 @@ extension PasswordStore {
     }
 }
 
-func findGPGID(from url: URL) -> String {
+func findGPGID(from url: URL) -> [String] {
     var path = url
     while !FileManager.default.fileExists(atPath: path.appendingPathComponent(".gpg-id").path),
-          path.path != "file:///" {
+          path.path != "/" {
         path = path.deletingLastPathComponent()
     }
     path = path.appendingPathComponent(".gpg-id")
 
-    return (try? String(contentsOf: path))?.trimmed ?? ""
+    // Like pass, read one key ID per line and ignore comments and empty lines.
+    let content = (try? String(contentsOf: path)) ?? ""
+    return content.splitByNewline()
+        .map { String($0.prefix { $0 != "#" }).trimmed }
+        .filter { !$0.isEmpty }
 }

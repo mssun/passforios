@@ -322,8 +322,8 @@ final class PasswordStoreTest: XCTestCase {
             ("work/github.com", "4712286271220DB299883EA7062E678DA1024DAE"),
             ("personal/github.com", "787EAE1A5FA3E749AA34CC6AA0645EBED862027E"),
         ].forEach { path, id in
-            let keyID = findGPGID(from: localRepoURL.appendingPathComponent(path))
-            XCTAssertEqual(keyID, id)
+            let keyIDs = findGPGID(from: localRepoURL.appendingPathComponent(path))
+            XCTAssertEqual(keyIDs, [id])
         }
 
         let personal = try decrypt(path: "personal/github.com.gpg")
@@ -336,6 +336,50 @@ final class PasswordStoreTest: XCTestCase {
         let testPasswordEntity = try passwordStore.add(password: testPassword)!
         let testPasswordPlain = try passwordStore.decrypt(passwordEntity: testPasswordEntity, requestPGPKeyPassphrase: requestPGPKeyPassphrase)
         XCTAssertEqual(testPasswordPlain.plainText, "testpassword")
+    }
+
+    func testEncryptForAllKeysInGPGID() throws {
+        try cloneRepository(.withGPGID)
+        try importMultiplePGPKeys()
+
+        Defaults.isEnableGPGIDOn = true
+
+        let teamURL = localRepoURL.appendingPathComponent("team")
+        try FileManager.default.createDirectory(at: teamURL, withIntermediateDirectories: true)
+        let fingerprints = RSA2048_RSA4096.fingerprints
+        try "# both keys\n\(fingerprints[0])\n\n\(fingerprints[1]) # second key\n".write(to: teamURL.appendingPathComponent(".gpg-id"), atomically: true, encoding: .utf8)
+        XCTAssertEqual(findGPGID(from: teamURL.appendingPathComponent("test.gpg")), fingerprints)
+
+        let testPassword = Password(name: "test", path: "team/test.gpg", plainText: "testpassword")
+        let testPasswordEntity = try passwordStore.add(password: testPassword)!
+        for keyID in fingerprints {
+            let testPasswordPlain = try passwordStore.decrypt(passwordEntity: testPasswordEntity, keyID: keyID, requestPGPKeyPassphrase: requestPGPKeyPassphrase)
+            XCTAssertEqual(testPasswordPlain.plainText, "testpassword")
+        }
+    }
+
+    func testEncryptWithUnknownKeyInGPGID() throws {
+        try cloneRepository(.withGPGID)
+        try importMultiplePGPKeys()
+
+        Defaults.isEnableGPGIDOn = true
+
+        let teamURL = localRepoURL.appendingPathComponent("team")
+        try FileManager.default.createDirectory(at: teamURL, withIntermediateDirectories: true)
+        try "\(RSA2048_RSA4096.fingerprints[0])\n0123456789ABCDEF\n".write(to: teamURL.appendingPathComponent(".gpg-id"), atomically: true, encoding: .utf8)
+
+        let testPassword = Password(name: "test", path: "team/test.gpg", plainText: "testpassword")
+        XCTAssertThrowsError(try passwordStore.add(password: testPassword)) {
+            XCTAssertEqual($0 as? AppError, AppError.pgpPublicKeyNotFound(keyID: "0123456789ABCDEF"))
+        }
+    }
+
+    func testFindGPGIDWithoutGPGIDFile() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        XCTAssertEqual(findGPGID(from: directory.appendingPathComponent("test.gpg")), [])
     }
 
     // MARK: - Helpers
