@@ -9,7 +9,7 @@
 protocol PGPInterface {
     func decrypt(encryptedData: Data, keyID: String?, passphrase: String) throws -> Data?
 
-    func encrypt(plainData: Data, keyID: String?) throws -> Data
+    func encrypt(plainData: Data, keyIDs: [String]?) throws -> Data
 
     func containsPublicKey(with keyID: String) -> Bool
 

@@ -48,6 +48,13 @@ public class PGPAgent {
         return pgpInterface?.shortKeyID.sorted() ?? []
     }
 
+    public func decrypt(encryptedData: Data, keyIDs: [String], requestPGPKeyPassphrase: @escaping (String) -> String) throws -> Data? {
+        try checkAndInit()
+        // The entry is encrypted for all given keys, so any of them whose private key is available can decrypt it.
+        let keyID = keyIDs.first { pgpInterface?.containsPrivateKey(with: $0) ?? false } ?? keyIDs.first ?? ""
+        return try decrypt(encryptedData: encryptedData, keyID: keyID, requestPGPKeyPassphrase: requestPGPKeyPassphrase)
+    }
+
     public func decrypt(encryptedData: Data, keyID: String, requestPGPKeyPassphrase: @escaping (String) -> String) throws -> Data? {
         // Init keys.
         try checkAndInit()
@@ -85,19 +92,29 @@ public class PGPAgent {
     }
 
     public func encrypt(plainData: Data, keyID: String) throws -> Data {
+        try encrypt(plainData: plainData, keyIDs: [keyID])
+    }
+
+    public func encrypt(plainData: Data, keyIDs: [String]) throws -> Data {
         try checkAndInit()
         guard let pgpInterface else {
             throw AppError.encryption
         }
-        var keyID = keyID
-        if !pgpInterface.containsPublicKey(with: keyID) {
-            if pgpInterface.keyID.count == 1 {
-                keyID = pgpInterface.keyID.first!
+        guard !keyIDs.isEmpty else {
+            return try pgpInterface.encrypt(plainData: plainData, keyIDs: nil)
+        }
+        var keyIDs = keyIDs
+        let missingKeyIDs = keyIDs.filter { !pgpInterface.containsPublicKey(with: $0) }
+        if !missingKeyIDs.isEmpty {
+            // Fall back to the only imported key if none of the given ones is known. Never encrypt for a subset of
+            // the given keys, though, as the entry could then not be decrypted by all intended recipients.
+            if missingKeyIDs.count == keyIDs.count, pgpInterface.keyID.count == 1 {
+                keyIDs = pgpInterface.keyID
             } else {
-                throw AppError.pgpPublicKeyNotFound(keyID: keyID)
+                throw AppError.pgpPublicKeyNotFound(keyID: missingKeyIDs.joined(separator: ", "))
             }
         }
-        return try pgpInterface.encrypt(plainData: plainData, keyID: keyID)
+        return try pgpInterface.encrypt(plainData: plainData, keyIDs: keyIDs)
     }
 
     public func decrypt(encryptedData: Data, requestPGPKeyPassphrase: (String) -> String) throws -> Data? {
@@ -127,7 +144,7 @@ public class PGPAgent {
         guard let pgpInterface else {
             throw AppError.encryption
         }
-        return try pgpInterface.encrypt(plainData: plainData, keyID: nil)
+        return try pgpInterface.encrypt(plainData: plainData, keyIDs: nil)
     }
 
     public var isPrepared: Bool {
