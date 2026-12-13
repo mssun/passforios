@@ -60,11 +60,10 @@
 "ReplaceExistingFavicons" = "Replace Existing Icons";
 "RemoveAllFavicons" = "Remove All Cached Favicons";
 "RemoveAllFaviconsMessage." = "All downloaded icons are deleted from this device. You can fetch them again afterwards.";
-"RowSubtitle" = "Row Subtitle";
-"RowSubtitleFolder" = "Folder";
-"RowSubtitleUsername" = "Username";
-"RowSubtitleURL" = "URL";
-"RowSubtitleFooter." = "Usernames and URLs are stored unencrypted in the app's private storage on this device, protected by the device lock and excluded from backups. They only fill in as entries are opened or favicons are fetched; until then the entry name or folder is shown.";
+"RowLayout" = "Row Layout";
+"RowLayoutNameAndFolder" = "Name & Folder";
+"RowLayoutSiteAndUsername" = "Site & Username";
+"RowLayoutFooter." = "Site and username are stored unencrypted in the app's private storage on this device, protected by the device lock and excluded from backups. They only fill in as entries are opened or favicons are fetched; until then the folder and entry name are used.";
 "ClearCachedMetadata" = "Clear Cached Usernames & URLs";
 "FaviconProgress." = "%d of %d";
 "FaviconResult." = "Fetched: %d, failed: %d, skipped: %d";

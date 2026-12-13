@@ -15,6 +15,15 @@ enum FaviconURL {
         return "https://\(urlString)"
     }
 
+    /// Host of a URL as shown in lists: no scheme, `www.`, port, path or query.
+    static func displayHost(_ urlString: String) -> String? {
+        let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, let host = URLComponents(string: normalized(trimmed))?.host?.lowercased(), !host.isEmpty else {
+            return nil
+        }
+        return host.hasPrefix("www.") && host.count > 4 ? String(host.dropFirst(4)) : host
+    }
+
     /// A string is only trusted as a host when it cannot be anything else: dot separated labels of letters, digits and hyphens
     /// and an alphabetic top-level domain. Usernames and emails (`@`), spaces, paths and IP addresses are rejected.
     static func hostname(_ candidate: String) -> String? {

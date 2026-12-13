@@ -45,13 +45,14 @@ final class GeneralSettingsModel {
         }
     }
 
-    var rowSubtitle = Defaults.rowSubtitle {
+    var rowLayout = RowLayout.current {
         didSet {
-            Defaults.rowSubtitle = rowSubtitle
-            if rowSubtitle == .folder {
+            RowLayout.current = rowLayout
+            if !rowLayout.needsMetadata {
                 PasswordMetadataCache.shared.removeAll()
             }
             NotificationCenter.default.post(name: .passwordDisplaySettingChanged, object: nil)
+            NotificationCenter.default.post(name: .passwordDetailDisplaySettingChanged, object: nil)
         }
     }
 
@@ -114,19 +115,19 @@ struct GeneralSettingsView: View {
             }
 
             Section {
-                Picker("RowSubtitle".localize(), selection: $model.rowSubtitle) {
-                    ForEach(RowSubtitle.allCases, id: \.self) { option in
+                Picker("RowLayout".localize(), selection: $model.rowLayout) {
+                    ForEach(RowLayout.allCases, id: \.self) { option in
                         Text(option.localizedName).tag(option)
                     }
                 }
-                if model.rowSubtitle != .folder {
+                if model.rowLayout.needsMetadata {
                     Button("ClearCachedMetadata".localize(), role: .destructive) {
                         PasswordMetadataCache.shared.removeAll()
                     }
                 }
             } footer: {
-                if model.rowSubtitle != .folder {
-                    Text("RowSubtitleFooter.".localize())
+                if model.rowLayout.needsMetadata {
+                    Text("RowLayoutFooter.".localize())
                 }
             }
 
@@ -223,12 +224,11 @@ private struct FetchAllFaviconsSection: View {
     }
 }
 
-private extension RowSubtitle {
+private extension RowLayout {
     var localizedName: String {
         switch self {
-        case .folder: "RowSubtitleFolder".localize()
-        case .username: "RowSubtitleUsername".localize()
-        case .url: "RowSubtitleURL".localize()
+        case .nameAndFolder: "RowLayoutNameAndFolder".localize()
+        case .siteAndUsername: "RowLayoutSiteAndUsername".localize()
         }
     }
 }

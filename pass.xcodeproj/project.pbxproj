@@ -237,11 +237,13 @@
 		5C21C6CB9F506D9471ADA806 /* PromptCenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */; };
 		49FFB3D94C7303743ED14D69 /* PassModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF22D7F8A3155FF8897223A /* PassModel.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* PasswordMetadataCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A60718293A4B5D /* PasswordMetadataCache.swift */; };
+		A2B3C4D5E6F70819293A4B5C /* RowDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A70819293A4B5D /* RowDisplay.swift */; };
 		FAD3C034CCEF29EB3842BB77 /* PasswordTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 863B8E18AC58127596FBAAEE /* PasswordTree.swift */; };
 		C8D47C7048FCB2E647D5B90E /* PasswordDetailModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBEA4276C3188931D69E90A1 /* PasswordDetailModel.swift */; };
 		269563BC53D50E9F59A2A654 /* PasswordEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0938B42EFF88FF1B309FD588 /* PasswordEditorModel.swift */; };
 		2D069181A9F29CBAEA5B071F /* PasswordTreeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE76252E8936A2C3109A6E7 /* PasswordTreeTests.swift */; };
 		C1D2E3F4A5B60718293A4B5E /* PasswordMetadataCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E2F3A4B5C60718293A4B5F /* PasswordMetadataCacheTests.swift */; };
+		C2D3E4F5A6B70819293A4B5E /* RowDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E3F4A5B6C70819293A4B5F /* RowDisplayTests.swift */; };
 		1C64306E6BF6815B91B2EBC2 /* PasswordDetailModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBC5B372B3582D1B7BF5BAB /* PasswordDetailModelTests.swift */; };
 		951E29759B3642F245E90894 /* PasswordEditorModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */; };
 		F1A2B3C4D5E60718293A4B6A /* GitRepositoryLocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E60718293A4B6B /* GitRepositoryLocationTests.swift */; };
@@ -600,11 +602,13 @@
 		103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCenterTests.swift; sourceTree = "<group>"; };
 		BEF22D7F8A3155FF8897223A /* PassModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassModel.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5A60718293A4B5D /* PasswordMetadataCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordMetadataCache.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A70819293A4B5D /* RowDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowDisplay.swift; sourceTree = "<group>"; };
 		863B8E18AC58127596FBAAEE /* PasswordTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordTree.swift; sourceTree = "<group>"; };
 		EBEA4276C3188931D69E90A1 /* PasswordDetailModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordDetailModel.swift; sourceTree = "<group>"; };
 		0938B42EFF88FF1B309FD588 /* PasswordEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordEditorModel.swift; sourceTree = "<group>"; };
 		BCE76252E8936A2C3109A6E7 /* PasswordTreeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordTreeTests.swift; sourceTree = "<group>"; };
 		D1E2F3A4B5C60718293A4B5F /* PasswordMetadataCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordMetadataCacheTests.swift; sourceTree = "<group>"; };
+		D2E3F4A5B6C70819293A4B5F /* RowDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowDisplayTests.swift; sourceTree = "<group>"; };
 		2CBC5B372B3582D1B7BF5BAB /* PasswordDetailModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordDetailModelTests.swift; sourceTree = "<group>"; };
 		FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordEditorModelTests.swift; sourceTree = "<group>"; };
 		F1A2B3C4D5E60718293A4B6B /* GitRepositoryLocationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitRepositoryLocationTests.swift; sourceTree = "<group>"; };
@@ -1283,6 +1287,7 @@
 			children = (
 				BEF22D7F8A3155FF8897223A /* PassModel.swift */,
 				B1C2D3E4F5A60718293A4B5D /* PasswordMetadataCache.swift */,
+				B2C3D4E5F6A70819293A4B5D /* RowDisplay.swift */,
 				6FF4A3A821EF57BB5B1435E5 /* FaviconFetcher.swift */,
 				863B8E18AC58127596FBAAEE /* PasswordTree.swift */,
 				EBEA4276C3188931D69E90A1 /* PasswordDetailModel.swift */,
@@ -1298,6 +1303,7 @@
 			children = (
 				BCE76252E8936A2C3109A6E7 /* PasswordTreeTests.swift */,
 				D1E2F3A4B5C60718293A4B5F /* PasswordMetadataCacheTests.swift */,
+				D2E3F4A5B6C70819293A4B5F /* RowDisplayTests.swift */,
 				7A887B9D5ED62C845A8ECA9A /* FaviconFetcherTests.swift */,
 				2CBC5B372B3582D1B7BF5BAB /* PasswordDetailModelTests.swift */,
 				FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */,
@@ -1950,6 +1956,7 @@
 				5C21C6CB9F506D9471ADA806 /* PromptCenterTests.swift in Sources */,
 				2D069181A9F29CBAEA5B071F /* PasswordTreeTests.swift in Sources */,
 				C1D2E3F4A5B60718293A4B5E /* PasswordMetadataCacheTests.swift in Sources */,
+				C2D3E4F5A6B70819293A4B5E /* RowDisplayTests.swift in Sources */,
 				53C9B40DC471D8322EB816B0 /* FaviconFetcherTests.swift in Sources */,
 				1C64306E6BF6815B91B2EBC2 /* PasswordDetailModelTests.swift in Sources */,
 				951E29759B3642F245E90894 /* PasswordEditorModelTests.swift in Sources */,
@@ -2021,6 +2028,7 @@
 				D46E28E230478FFCAD9B45D8 /* SecureRevealField.swift in Sources */,
 				49FFB3D94C7303743ED14D69 /* PassModel.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* PasswordMetadataCache.swift in Sources */,
+				A2B3C4D5E6F70819293A4B5C /* RowDisplay.swift in Sources */,
 				8E68BCD8C47B40145444B833 /* FaviconFetcher.swift in Sources */,
 				FAD3C034CCEF29EB3842BB77 /* PasswordTree.swift in Sources */,
 				C8D47C7048FCB2E647D5B90E /* PasswordDetailModel.swift in Sources */,

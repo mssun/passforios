@@ -66,7 +66,7 @@ final class PassModel {
 
     private(set) var showFolders = Defaults.isShowFolderOn
     private(set) var hideImages = Defaults.isHidePasswordImagesOn
-    private(set) var rowSubtitle = Defaults.rowSubtitle
+    private(set) var rowLayout = RowLayout.current
     private(set) var syncState: SyncState = .idle
     private(set) var lastSyncedText: String
     private(set) var numberOfLocalCommits: Int?
@@ -102,12 +102,17 @@ final class PassModel {
 
     /// Sections for one directory level, or for all passwords when folders are off or a search spans everything.
     func sections(parentPath: String?) -> [PasswordSection] {
-        let key = [String(revision), parentPath ?? "", "\(filter)", searchText, String(searchScope.rawValue), String(showFolders)].joined(separator: "\u{1F}")
+        let cache = PasswordMetadataCache.shared
+        let metadata = rowLayout.needsMetadata ? cache.entries : [:]
+        let key = [
+            String(revision), parentPath ?? "", "\(filter)", searchText, String(searchScope.rawValue), String(showFolders),
+            rowLayout.rawValue, String(cache.generation),
+        ].joined(separator: "\u{1F}")
         if let cached = sectionCache[key] {
             return cached
         }
         let entities = fetchEntities(parentPath: parentPath)
-        let result = PasswordTree.sections(from: entities, filter: filter, search: searchText)
+        let result = PasswordTree.sections(from: entities, filter: filter, search: searchText, layout: rowLayout, metadata: metadata)
         if sectionCache.count > 16 {
             sectionCache.removeAll()
         }
@@ -130,7 +135,7 @@ final class PassModel {
     func reload() {
         showFolders = Defaults.isShowFolderOn
         hideImages = Defaults.isHidePasswordImagesOn
-        rowSubtitle = Defaults.rowSubtitle
+        rowLayout = RowLayout.current
         pruneMetadata()
         refreshSyncInfo()
         sectionCache.removeAll()
@@ -152,7 +157,7 @@ final class PassModel {
 
     /// Deleted and renamed entries leave stale paths behind in the metadata cache.
     private func pruneMetadata() {
-        guard rowSubtitle != .folder, !PasswordMetadataCache.shared.isEmpty else {
+        guard rowLayout.needsMetadata, !PasswordMetadataCache.shared.isEmpty else {
             return
         }
         let paths = Set(store.fetchPasswordEntityCoreData(withDir: false).filter { !$0.isDir }.map(\.path))

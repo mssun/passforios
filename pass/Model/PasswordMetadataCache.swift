@@ -6,46 +6,23 @@ struct PasswordMetadata: Codable, Equatable, Sendable {
     var url: String?
 }
 
-extension RowSubtitle {
-    /// Text shown under an entry name. Entries are usually named after the account, so without cached metadata
-    /// the username falls back to the name and the URL to the site folder.
-    func text(name: String, folders: [String], metadata: PasswordMetadata?) -> String {
-        switch self {
-        case .folder:
-            return folders.joined(separator: " > ")
-        case .username:
-            return metadata?.username ?? name
-        case .url:
-            if let url = metadata?.url {
-                return Self.displayURL(url)
-            }
-            return FaviconURL.domainGuess(fromFolders: folders) ?? ""
-        }
-    }
-
-    static func displayURL(_ url: String?) -> String {
-        guard var url, !url.isEmpty else {
-            return ""
-        }
-        for prefix in ["https://", "http://"] where url.lowercased().hasPrefix(prefix) {
-            url.removeFirst(prefix.count)
-        }
-        return url.hasSuffix("/") ? String(url.dropLast()) : url
-    }
-}
-
 /// Usernames and URLs only exist inside the encrypted files. To show them in lists they are kept in a small file
 /// inside the app sandbox (device-lock protected, not backed up), filled whenever an entry is decrypted.
 @Observable @MainActor
 final class PasswordMetadataCache {
     static let shared = PasswordMetadataCache()
 
-    private(set) var entries: [String: PasswordMetadata]
+    private(set) var entries: [String: PasswordMetadata] {
+        didSet { generation &+= 1 }
+    }
+
+    /// Changes whenever entries do, for callers that cache what they derived from them.
+    private(set) var generation = 0
 
     @ObservationIgnored private let fileURL: URL?
     @ObservationIgnored private let isEnabled: () -> Bool
 
-    init(fileURL: URL? = PasswordMetadataCache.defaultFileURL, isEnabled: @escaping () -> Bool = { Defaults.rowSubtitle != .folder }) {
+    init(fileURL: URL? = PasswordMetadataCache.defaultFileURL, isEnabled: @escaping () -> Bool = { RowLayout.current.needsMetadata }) {
         self.fileURL = fileURL
         self.isEnabled = isEnabled
         entries = fileURL.flatMap { try? Data(contentsOf: $0) }.flatMap { Self.decode($0) } ?? [:]

@@ -17,10 +17,23 @@ enum PasswordTree {
     static let hideSectionHeaderThreshold = 6
 
     /// Groups entries under the localized alphabetical index, like the old table view data source did.
-    static func sections(from entities: [PasswordEntity], filter: ListFilter = .all, search: String = "") -> [PasswordSection] {
+    /// With the site layout, titles are the displayed site, so sections and sort order follow what is visible.
+    static func sections(
+        from entities: [PasswordEntity],
+        filter: ListFilter = .all,
+        search: String = "",
+        layout: RowLayout = .nameAndFolder,
+        metadata: [String: PasswordMetadata] = [:]
+    ) -> [PasswordSection] {
         // Entries with equal titles would otherwise end up in fetch order, which Core Data does not guarantee.
-        let entries = entities.sorted { $0.path < $1.path }.map { PasswordTableEntry($0) }
-        return buildSections(from: entries)
+        let entries = entities.sorted { $0.path < $1.path }.map { entity -> PasswordTableEntry in
+            guard !entity.isDir else {
+                return PasswordTableEntry(entity)
+            }
+            let display = RowDisplay.make(entityName: entity.name, folders: entity.getDirArray(), cached: metadata[entity.path], layout: layout)
+            return PasswordTableEntry(entity, title: display.title, subtitle: display.subtitle)
+        }
+        return buildSections(from: entries, layout: layout)
             .map { section in
                 PasswordSection(title: section.title, entries: section.entries.filter { keep($0, filter: filter, search: search) })
             }
@@ -38,7 +51,7 @@ enum PasswordTree {
         return search.isEmpty || entry.matches(search)
     }
 
-    private static func buildSections(from entries: [PasswordTableEntry]) -> [PasswordSection] {
+    private static func buildSections(from entries: [PasswordTableEntry], layout: RowLayout) -> [PasswordSection] {
         let collation = UILocalizedIndexedCollation.current()
         let titles = collation.sectionIndexTitles
         var buckets = [[PasswordTableEntry]](repeating: [], count: titles.count)
@@ -52,8 +65,25 @@ enum PasswordTree {
             guard !bucket.isEmpty else {
                 return nil
             }
+            return PasswordSection(title: title, entries: sort(bucket, layout: layout, collation: collation))
+        }
+    }
+
+    private static func sort(_ bucket: [PasswordTableEntry], layout: RowLayout, collation: UILocalizedIndexedCollation) -> [PasswordTableEntry] {
+        guard layout == .siteAndUsername else {
             let sorted = collation.sortedArray(from: bucket, collationStringSelector: #selector(getter: PasswordTableEntry.title))
-            return PasswordSection(title: title, entries: sorted as! [PasswordTableEntry])
+            return sorted as! [PasswordTableEntry]
+        }
+        return bucket.sorted { lhs, rhs in
+            let byTitle = lhs.title.localizedCaseInsensitiveCompare(rhs.title)
+            if byTitle != .orderedSame {
+                return byTitle == .orderedAscending
+            }
+            let bySubtitle = lhs.subtitle.localizedCaseInsensitiveCompare(rhs.subtitle)
+            if bySubtitle != .orderedSame {
+                return bySubtitle == .orderedAscending
+            }
+            return lhs.passwordEntity.path < rhs.passwordEntity.path
         }
     }
 }

@@ -95,4 +95,34 @@ final class PasswordTreeTests: XCTestCase {
         XCTAssertTrue(PasswordTree.showSectionTitles(sectionCount: 7, isSearching: false))
         XCTAssertFalse(PasswordTree.showSectionTitles(sectionCount: 7, isSearching: true))
     }
+
+    func testSiteLayoutSectionsAndSortFollowDisplayedTitle() {
+        let entities = [insert("x/zed.gpg"), insert("x/amy.gpg"), insert("x/bob.gpg"), insert("x/cat.gpg")]
+        let metadata = [
+            "x/zed.gpg": PasswordMetadata(username: "zed", url: "https://www.apple.com/login"),
+            "x/amy.gpg": PasswordMetadata(username: "amy", url: "https://apple.com"),
+            "x/bob.gpg": PasswordMetadata(username: "bob", url: "Banana.com:8080/x"),
+        ]
+
+        let sections = PasswordTree.sections(from: entities, layout: .siteAndUsername, metadata: metadata)
+
+        XCTAssertEqual(sections.map(\.title), ["A", "B", "C"])
+        XCTAssertEqual(sections[0].entries.map(\.title), ["apple.com", "apple.com"])
+        XCTAssertEqual(sections[0].entries.map(\.subtitle), ["amy", "zed"])
+        XCTAssertEqual(sections[1].entries.map(\.title), ["banana.com"])
+        XCTAssertEqual(sections[2].entries.map(\.title), ["cat"])
+    }
+
+    func testSiteLayoutSearchMatchesNameAndDisplayedTexts() {
+        let entities = [insert("a.gpg"), insert("b.gpg")]
+        let metadata = ["a.gpg": PasswordMetadata(username: "someone", url: "https://shop.example.org")]
+
+        func found(_ term: String) -> [String] {
+            PasswordTree.sections(from: entities, search: term, layout: .siteAndUsername, metadata: metadata).flatMap(\.entries).map(\.passwordEntity.path)
+        }
+
+        XCTAssertEqual(found("example.org"), ["a.gpg"])
+        XCTAssertEqual(found("someone"), ["a.gpg"])
+        XCTAssertEqual(found("b"), ["b.gpg"])
+    }
 }

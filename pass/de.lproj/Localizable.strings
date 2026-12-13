@@ -59,11 +59,10 @@
 "ReplaceExistingFavicons" = "Vorhandene Symbole ersetzen";
 "RemoveAllFavicons" = "Alle gespeicherten Favicons entfernen";
 "RemoveAllFaviconsMessage." = "Alle geladenen Symbole werden von diesem Gerät gelöscht. Du kannst sie danach erneut laden.";
-"RowSubtitle" = "Untertitel in der Liste";
-"RowSubtitleFolder" = "Ordner";
-"RowSubtitleUsername" = "Benutzername";
-"RowSubtitleURL" = "URL";
-"RowSubtitleFooter." = "Benutzernamen und URLs werden unverschlüsselt im privaten Speicher der App auf diesem Gerät abgelegt, durch die Gerätesperre geschützt und von Backups ausgenommen. Sie erscheinen erst, wenn Einträge geöffnet oder Favicons geladen werden; bis dahin wird der Eintragsname bzw. Ordner angezeigt.";
+"RowLayout" = "Zeilenlayout";
+"RowLayoutNameAndFolder" = "Name & Ordner";
+"RowLayoutSiteAndUsername" = "Website & Benutzername";
+"RowLayoutFooter." = "Website und Benutzername werden unverschlüsselt im privaten Speicher der App auf diesem Gerät abgelegt, durch die Gerätesperre geschützt und von Backups ausgenommen. Sie erscheinen erst, wenn Einträge geöffnet oder Favicons geladen werden; bis dahin werden Ordner und Eintragsname verwendet.";
 "ClearCachedMetadata" = "Zwischengespeicherte Benutzernamen & URLs löschen";
 "FaviconProgress." = "%d von %d";
 "FaviconResult." = "Geladen: %d, fehlgeschlagen: %d, übersprungen: %d";

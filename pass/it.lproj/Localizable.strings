@@ -59,11 +59,10 @@
 "ReplaceExistingFavicons" = "Sostituisci le icone esistenti";
 "RemoveAllFavicons" = "Rimuovi tutte le favicon in cache";
 "RemoveAllFaviconsMessage." = "Tutte le icone scaricate vengono eliminate da questo dispositivo. Potrai scaricarle di nuovo.";
-"RowSubtitle" = "Sottotitolo della riga";
-"RowSubtitleFolder" = "Cartella";
-"RowSubtitleUsername" = "Nome utente";
-"RowSubtitleURL" = "URL";
-"RowSubtitleFooter." = "Nomi utente e URL vengono salvati non cifrati nell'archivio privato dell'app su questo dispositivo, protetti dal blocco del dispositivo ed esclusi dai backup. Compaiono solo quando le voci vengono aperte o le favicon scaricate; fino ad allora si vede il nome della voce o la cartella.";
+"RowLayout" = "Layout della riga";
+"RowLayoutNameAndFolder" = "Nome e cartella";
+"RowLayoutSiteAndUsername" = "Sito e nome utente";
+"RowLayoutFooter." = "Sito e nome utente vengono salvati non cifrati nell'archivio privato dell'app su questo dispositivo, protetti dal blocco del dispositivo ed esclusi dai backup. Compaiono solo quando le voci vengono aperte o le favicon scaricate; fino ad allora si usano cartella e nome della voce.";
 "ClearCachedMetadata" = "Cancella nomi utente e URL in cache";
 "FaviconProgress." = "%d di %d";
 "FaviconResult." = "Scaricate: %d, fallite: %d, saltate: %d";
