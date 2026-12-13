@@ -128,11 +128,13 @@ struct GeneralSettingsView: View {
 @MainActor
 private struct FetchAllFaviconsSection: View {
     private let fetcher = FaviconFetcher.shared
+    @State private var replaceExisting = false
 
     var body: some View {
         Section {
             switch fetcher.state {
             case .idle:
+                replaceToggle
                 fetchButton
             case let .running(progress):
                 VStack(alignment: .leading, spacing: 8) {
@@ -146,10 +148,33 @@ private struct FetchAllFaviconsSection: View {
                 Text(summary(progress, ending))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                replaceToggle
                 fetchButton
+            }
+            if !fetcher.isRunning {
+                Button("RemoveAllFavicons".localize(), role: .destructive) { removeAll() }
             }
         } footer: {
             Text("FetchAllFaviconsFooter.".localize())
+        }
+    }
+
+    private var replaceToggle: some View {
+        Toggle("ReplaceExistingFavicons".localize(), isOn: $replaceExisting)
+    }
+
+    private func removeAll() {
+        Task {
+            let answer = await PromptCenter.shared.present(.confirm(
+                title: "RemoveAllFavicons".localize(),
+                message: "RemoveAllFaviconsMessage.".localize(),
+                confirmTitle: "Remove".localize(),
+                destructive: true
+            ))
+            if answer == .confirmed {
+                fetcher.removeAllIcons()
+                fetcher.reset()
+            }
         }
     }
 
@@ -157,7 +182,7 @@ private struct FetchAllFaviconsSection: View {
         Button("FetchAllFavicons".localize()) {
             let model = PassModel.shared
             let session = PassphraseSession()
-            fetcher.start { path in try await model.decrypt(path: path, session: session) }
+            fetcher.start(replaceExisting: replaceExisting) { path in try await model.decrypt(path: path, session: session) }
         }
     }
 

@@ -55,7 +55,10 @@
 "FetchFavicons" = "Favicons laden";
 "FetchFaviconsExplanation." = "Symbole werden von der Webseite eines Eintrags geladen und in Listen und Details angezeigt. Deaktiviere dies, um keine Symbol-Anfragen zu senden und stattdessen einen Buchstaben anzuzeigen.";
 "FetchAllFavicons" = "Alle Favicons laden";
-"FetchAllFaviconsFooter." = "Lädt Symbole für Einträge, die noch keines haben. Einträge, die wie eine Domain heißen (z. B. github.com), werden direkt verwendet. Bei allen anderen wird die Passwortdatei einmal entschlüsselt, um das url-Feld zu lesen; dabei wirst du ggf. nach deiner Passphrase oder YubiKey-PIN gefragt.";
+"FetchAllFaviconsFooter." = "Lädt Symbole für Einträge, die noch keines haben. Die Webseite wird aus einem Ordner- oder Eintragsnamen abgeleitet, der wie eine Webadresse aussieht (z. B. github.com). Bei allen anderen wird die Passwortdatei einmal entschlüsselt, um das url-Feld zu lesen; dabei wirst du ggf. nach deiner Passphrase oder YubiKey-PIN gefragt.";
+"ReplaceExistingFavicons" = "Vorhandene Symbole ersetzen";
+"RemoveAllFavicons" = "Alle gespeicherten Favicons entfernen";
+"RemoveAllFaviconsMessage." = "Alle geladenen Symbole werden von diesem Gerät gelöscht. Du kannst sie danach erneut laden.";
 "FaviconProgress." = "%d von %d";
 "FaviconResult." = "Geladen: %d, fehlgeschlagen: %d, übersprungen: %d";
 "FaviconResultCancelled." = "Abgebrochen. Geladen: %d, fehlgeschlagen: %d, übersprungen: %d";

@@ -55,7 +55,10 @@
 "FetchFavicons" = "Scarica favicon";
 "FetchFaviconsExplanation." = "Le icone vengono scaricate dal sito di ogni voce e mostrate negli elenchi e nei dettagli. Disattiva per non fare alcuna richiesta e mostrare una lettera al loro posto.";
 "FetchAllFavicons" = "Scarica tutte le favicon";
-"FetchAllFaviconsFooter." = "Scarica le icone per le voci che non ne hanno ancora una. Le voci con nome simile a un dominio (ad esempio github.com) vengono usate direttamente. Per le altre il file viene decifrato una volta per leggere il campo url, quindi potrebbe essere richiesta la passphrase o il PIN della YubiKey.";
+"FetchAllFaviconsFooter." = "Scarica le icone per le voci che non ne hanno ancora. Il sito viene ricavato da una cartella o da un nome di voce che sembra un indirizzo web (ad esempio github.com). Per tutte le altre il file della password viene decifrato una volta per leggere il campo url, quindi potrebbe essere richiesta la passphrase o il PIN della YubiKey.";
+"ReplaceExistingFavicons" = "Sostituisci le icone esistenti";
+"RemoveAllFavicons" = "Rimuovi tutte le favicon in cache";
+"RemoveAllFaviconsMessage." = "Tutte le icone scaricate vengono eliminate da questo dispositivo. Potrai scaricarle di nuovo.";
 "FaviconProgress." = "%d di %d";
 "FaviconResult." = "Scaricate: %d, fallite: %d, saltate: %d";
 "FaviconResultCancelled." = "Annullato. Scaricate: %d, fallite: %d, saltate: %d";
