@@ -279,6 +279,8 @@
 		2FCDCE523563FD942D26F831 /* KeyImportModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 337154954A85B9842E8C8496 /* KeyImportModelTests.swift */; };
 		8F84479105B7741FB3EFE036 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7809D3C79C92BC83C294C5 /* RootView.swift */; };
 		0E9AFAA3537C698062BEADCD /* PasswordsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D947E9124E97B3A97CD1405 /* PasswordsTab.swift */; };
+		8E68BCD8C47B40145444B833 /* FaviconFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FF4A3A821EF57BB5B1435E5 /* FaviconFetcher.swift */; };
+		53C9B40DC471D8322EB816B0 /* FaviconFetcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A887B9D5ED62C845A8ECA9A /* FaviconFetcherTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -638,6 +640,8 @@
 		337154954A85B9842E8C8496 /* KeyImportModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyImportModelTests.swift; sourceTree = "<group>"; };
 		3B7809D3C79C92BC83C294C5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		4D947E9124E97B3A97CD1405 /* PasswordsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordsTab.swift; sourceTree = "<group>"; };
+		6FF4A3A821EF57BB5B1435E5 /* FaviconFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaviconFetcher.swift; sourceTree = "<group>"; };
+		7A887B9D5ED62C845A8ECA9A /* FaviconFetcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaviconFetcherTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1274,6 +1278,7 @@
 			isa = PBXGroup;
 			children = (
 				BEF22D7F8A3155FF8897223A /* PassModel.swift */,
+				6FF4A3A821EF57BB5B1435E5 /* FaviconFetcher.swift */,
 				863B8E18AC58127596FBAAEE /* PasswordTree.swift */,
 				EBEA4276C3188931D69E90A1 /* PasswordDetailModel.swift */,
 				0938B42EFF88FF1B309FD588 /* PasswordEditorModel.swift */,
@@ -1287,6 +1292,7 @@
 			isa = PBXGroup;
 			children = (
 				BCE76252E8936A2C3109A6E7 /* PasswordTreeTests.swift */,
+				7A887B9D5ED62C845A8ECA9A /* FaviconFetcherTests.swift */,
 				2CBC5B372B3582D1B7BF5BAB /* PasswordDetailModelTests.swift */,
 				FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */,
 				F1A2B3C4D5E60718293A4B6B /* GitRepositoryLocationTests.swift */,
@@ -1937,6 +1943,7 @@
 				308800CF24F04E9900E87ED3 /* ScannableKeyTypeTest.swift in Sources */,
 				5C21C6CB9F506D9471ADA806 /* PromptCenterTests.swift in Sources */,
 				2D069181A9F29CBAEA5B071F /* PasswordTreeTests.swift in Sources */,
+				53C9B40DC471D8322EB816B0 /* FaviconFetcherTests.swift in Sources */,
 				1C64306E6BF6815B91B2EBC2 /* PasswordDetailModelTests.swift in Sources */,
 				951E29759B3642F245E90894 /* PasswordEditorModelTests.swift in Sources */,
 				F1A2B3C4D5E60718293A4B6A /* GitRepositoryLocationTests.swift in Sources */,
@@ -2006,6 +2013,7 @@
 				E86D1E0074A558E5B346A04A /* FaviconView.swift in Sources */,
 				D46E28E230478FFCAD9B45D8 /* SecureRevealField.swift in Sources */,
 				49FFB3D94C7303743ED14D69 /* PassModel.swift in Sources */,
+				8E68BCD8C47B40145444B833 /* FaviconFetcher.swift in Sources */,
 				FAD3C034CCEF29EB3842BB77 /* PasswordTree.swift in Sources */,
 				C8D47C7048FCB2E647D5B90E /* PasswordDetailModel.swift in Sources */,
 				269563BC53D50E9F59A2A654 /* PasswordEditorModel.swift in Sources */,
