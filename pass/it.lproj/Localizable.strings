@@ -261,6 +261,7 @@
 "CannotFindValidUrl"            = "Impossibile trovare un URL valido";
 "LastUpdated"                   = "Ultimo aggiornamento: %@";
 "PasswordCopiedToPasteboard."   = "Password copiata. Gli appunti saranno cancellati tra 45 secondi.";
+"UsernameCopiedToPasteboard."   = "Nome utente copiato. Gli appunti saranno cancellati tra 45 secondi.";
 
 // Password editor
 "UseKeyValueFormat."                = "Usare il formato \"chiave: valore\" per gli altri campi.";

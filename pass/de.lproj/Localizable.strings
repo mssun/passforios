@@ -265,6 +265,7 @@
 "CannotFindValidUrl"            = "Gültige URL kann nicht gefunden werden";
 "LastUpdated"                   = "Zuletzt aktualisiert: %@";
 "PasswordCopiedToPasteboard."   = "Passwort kopiert. Es bleibt 45 Sekunden im Cache.";
+"UsernameCopiedToPasteboard."   = "Benutzername kopiert. Er bleibt 45 Sekunden im Cache.";
 
 // Password editor
 "UseKeyValueFormat."                = "Verwende das Format \"Name: Inhalt\" für zusätzliche Felder.";

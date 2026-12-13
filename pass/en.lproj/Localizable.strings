@@ -266,6 +266,7 @@
 "CannotFindValidUrl"            = "Cannot find a valid URL";
 "LastUpdated"                   = "Last Updated: %@";
 "PasswordCopiedToPasteboard."   = "Password copied. We will clear the pasteboard in 45 seconds.";
+"UsernameCopiedToPasteboard."   = "Username copied. We will clear the pasteboard in 45 seconds.";
 
 // Password editor
 "UseKeyValueFormat."                = "Use \"key: value\" format for additional fields.";
