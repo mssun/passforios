@@ -154,9 +154,11 @@ final class FaviconFetcher {
 
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private let store: PasswordStore
+    @ObservationIgnored private let metadata: PasswordMetadataCache
 
-    init(store: PasswordStore = .shared) {
+    init(store: PasswordStore = .shared, metadata: PasswordMetadataCache = .shared) {
         self.store = store
+        self.metadata = metadata
     }
 
     var isRunning: Bool {
@@ -227,6 +229,7 @@ final class FaviconFetcher {
                 while !stopped, !Task.isCancelled, let path = decryptQueue.popFirst() {
                     do {
                         let password = try await decrypt(path)
+                        metadata.record(path: path, password: password, save: false)
                         if let url = password.urlString, !url.isEmpty {
                             return Job(path: path, url: url)
                         }
@@ -254,6 +257,7 @@ final class FaviconFetcher {
                     progress.record(.failed)
                 }
                 if unsaved >= 10 {
+                    metadata.save()
                     PersistenceController.shared.save()
                     unsaved = 0
                     revision += 1
@@ -262,6 +266,7 @@ final class FaviconFetcher {
             }
         )
 
+        metadata.save()
         PersistenceController.shared.save()
         revision += 1
         // Entries never reached because of a stop or cancel are not counted as anything.

@@ -39,8 +39,10 @@ final class PasswordDetailModel {
 
     @ObservationIgnored private let passModel: PassModel
     @ObservationIgnored private let toasts: ToastCenter
+    @ObservationIgnored private let metadata: PasswordMetadataCache
 
-    init(entry: PasswordTableEntry, passModel: PassModel? = nil, toasts: ToastCenter? = nil) {
+    init(entry: PasswordTableEntry, passModel: PassModel? = nil, toasts: ToastCenter? = nil, metadata: PasswordMetadataCache? = nil) {
+        self.metadata = metadata ?? .shared
         self.entry = entry
         self.passModel = passModel ?? .shared
         self.toasts = toasts ?? .shared
@@ -55,6 +57,7 @@ final class PasswordDetailModel {
         do {
             let decrypted = try await passModel.decrypt(path: path, keyID: keyID)
             setPassword(decrypted)
+            metadata.record(path: path, password: decrypted)
             state = .loaded
             await loadLastUpdated()
         } catch {
