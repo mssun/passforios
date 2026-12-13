@@ -14,6 +14,7 @@
 "Passwords"     = "Passwords";
 "Passcode"      = "Passcode";
 "Apple"         = "Apple";
+"Search"        = "Search";
 "Settings"      = "Settings";
 "Contributors"  = "Contributors";
 
@@ -52,6 +53,22 @@
 "ShowFolders"                       = "Show Folders";
 "HidePasswordImages"                = "Hide Password Images";
 "HidePasswordImagesExplanation."    = "Associated favicon images are loaded and shown based upon the URL associated with an entry. Enable this option to hide these images and prevent them from being loaded.";
+"FetchFavicons" = "Fetch Favicons";
+"FetchFaviconsExplanation." = "Icons are downloaded from the website of an entry and shown in lists and details. Turn this off to make no icon requests at all and show a letter tile instead.";
+"FetchAllFavicons" = "Fetch All Favicons";
+"FetchAllFaviconsFooter." = "Downloads icons for entries that have none yet. The site is taken from a folder or entry name that looks like a website (for example github.com). For all others the password file is decrypted once to read its url field, so you may be asked for your passphrase or YubiKey PIN.";
+"ReplaceExistingFavicons" = "Replace Existing Icons";
+"RemoveAllFavicons" = "Remove All Cached Favicons";
+"RemoveAllFaviconsMessage." = "All downloaded icons are deleted from this device. You can fetch them again afterwards.";
+"RowLayout" = "Row Layout";
+"RowLayoutNameAndFolder" = "Name & Folder";
+"RowLayoutSiteAndUsername" = "Site & Username";
+"RowLayoutFooter." = "Site and username are stored unencrypted in the app's private storage on this device, protected by the device lock and excluded from backups. They only fill in as entries are opened or favicons are fetched; until then the folder and entry name are used.";
+"ClearCachedMetadata" = "Clear Cached Usernames & URLs";
+"FaviconProgress." = "%d of %d";
+"FaviconResult." = "Fetched: %d, failed: %d, skipped: %d";
+"FaviconResultCancelled." = "Cancelled. Fetched: %d, failed: %d, skipped: %d";
+"FaviconResultStopped." = "Stopped after the passphrase request was declined or failed. Fetched: %d, failed: %d, skipped: %d";
 "HideUnknownFields"                 = "Hide Unknown Fields";
 "HideUnknownFieldsExplanation."     = "Only \"key: value\" format in additional fields is supported. Unsupported fields will be given \"unknown\" keys. Turn on this switch to hide unsupported fields.";
 "HideOtpFields"                     = "Hide OTP Fields";
@@ -266,6 +283,7 @@
 "CannotFindValidUrl"            = "Cannot find a valid URL";
 "LastUpdated"                   = "Last Updated: %@";
 "PasswordCopiedToPasteboard."   = "Password copied. We will clear the pasteboard in 45 seconds.";
+"UsernameCopiedToPasteboard."   = "Username copied. We will clear the pasteboard in 45 seconds.";
 
 // Password editor
 "UseKeyValueFormat."                = "Use \"key: value\" format for additional fields.";
@@ -351,3 +369,39 @@ to get the public and the encryption private subkeys in this specific format. Us
   $ gpg --show-keys subkey
 
 Finally, copy them to a location accessible by the Files app.";
+
+// SwiftUI settings
+"About" = "About";
+"Advanced" = "Advanced";
+"General" = "General";
+"AuthenticationMethod" = "Authentication Method";
+"BranchName" = "Branch Name";
+"ClearSuggestions" = "Clear Saved Suggestions";
+"Clone" = "Clone";
+"DefaultSearchScope" = "Default Search Scope";
+"Email" = "Email";
+"EncryptInAsciiArmored" = "Encrypt in ASCII-Armored";
+"GitRepositoryURL" = "Git Repository URL";
+"GitServer" = "Git Server";
+"GitSignature" = "Git Signature";
+"KeySource" = "Key Source";
+"KeySourceFile" = "File";
+"KeySourceURL" = "URL";
+"KeySourcePaste" = "Paste";
+"KeySourceQR" = "QR";
+"PGPKey" = "PGP Key";
+"SSHKey" = "SSH Key";
+"PasscodeLock" = "Passcode Lock";
+"PasscodesDoNotMatch" = "The passcodes do not match.";
+"PasswordRepository" = "Password Repository";
+"PasswordStoreData" = "Password Store Data";
+"PrivateKey" = "Private Key";
+"PrivateKeyURL" = "Private Key URL";
+"PublicKey" = "Public Key";
+"PublicKeyURL" = "Public Key URL";
+"SelectFile" = "Select file ...";
+"SyncNow" = "Sync Now";
+"Username" = "Username";
+"YubiKeyExplanation" = "With a YubiKey the private PGP key stays on the key. Only the public key needs to be imported.";
+"GitDiagnostics" = "Git Diagnostics";
+"GitDiagnosticsCopy" = "Copy";

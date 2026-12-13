@@ -31,6 +31,30 @@ public enum GitAuthenticationMethod: String, DefaultsSerializable {
     case password, key
 }
 
+public enum RowLayout: String, CaseIterable {
+    case nameAndFolder, siteAndUsername
+
+    /// The setting replaced an earlier "row subtitle" option and keeps its storage key, so the old values
+    /// (`folder`, `username`, `url`) are still read. The latter two asked for cached metadata, which only this layout shows.
+    public init(stored: String?) {
+        switch stored {
+        case RowLayout.siteAndUsername.rawValue, "username", "url":
+            self = .siteAndUsername
+        default:
+            self = .nameAndFolder
+        }
+    }
+
+    public var needsMetadata: Bool {
+        self == .siteAndUsername
+    }
+
+    public static var current: RowLayout {
+        get { RowLayout(stored: Defaults.rowLayoutStored) }
+        set { Defaults.rowLayoutStored = newValue.rawValue }
+    }
+}
+
 extension SearchBarScope: DefaultsSerializable {}
 extension PasswordGenerator: DefaultsSerializable {}
 
@@ -64,6 +88,7 @@ public extension DefaultsKeys {
     var isEnableGPGIDOn: DefaultsKey<Bool> { DefaultsKey("isEnableGPGIDOn", defaultValue: false) }
     var isShowFolderOn: DefaultsKey<Bool> { DefaultsKey("isShowFolderOn", defaultValue: true) }
     var isHidePasswordImagesOn: DefaultsKey<Bool> { DefaultsKey("isHidePasswordImagesOn", defaultValue: false) }
+    var rowLayoutStored: DefaultsKey<String?> { DefaultsKey("rowSubtitle") }
     var searchDefault: DefaultsKey<SearchBarScope?> { DefaultsKey("searchDefault", defaultValue: .all) }
     var passwordGenerator: DefaultsKey<PasswordGenerator> { DefaultsKey("passwordGenerator", defaultValue: PasswordGenerator()) }
 

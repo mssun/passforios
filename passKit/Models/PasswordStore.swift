@@ -66,6 +66,17 @@ public class PasswordStore {
         (try? getLocalCommits()).map(\.count) ?? 0
     }
 
+    public func numberOfLocalCommitsThrowing() throws -> Int {
+        try getLocalCommits().count
+    }
+
+    public func gitDiagnosticReport() -> String {
+        guard let gitRepository else {
+            return "repository not opened (gitRepository is nil), store path: \(storeURL.path), exists: \(fileManager.fileExists(atPath: storeURL.path))"
+        }
+        return gitRepository.diagnosticReport(storeURL: storeURL, configuredBranch: Defaults.gitBranchName)
+    }
+
     public var lastSyncedTime: Date? {
         Defaults.lastSyncedTime
     }
