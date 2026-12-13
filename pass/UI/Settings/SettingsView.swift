@@ -63,7 +63,16 @@ struct SettingsView: View {
 
     @ViewBuilder
     private func destination(for route: SettingsRoute) -> some View {
-        Text(String(describing: route))
+        switch route {
+        case .gitRepository:
+            GitRepositorySettingsView()
+        case .gitConfig:
+            GitConfigSettingsView()
+        case .commitLogs:
+            CommitLogsView()
+        default:
+            Text(String(describing: route))
+        }
     }
 }
 
