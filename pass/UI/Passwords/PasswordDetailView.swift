@@ -21,15 +21,26 @@ struct PasswordDetailView: View {
         _model = State(initialValue: PasswordDetailModel(entry: entry))
     }
 
+    /// Same title and subtitle the list shows, using whatever the metadata cache knows right now.
+    private var rowDisplay: RowDisplay {
+        RowDisplay.make(
+            entityName: entry.passwordEntity.name,
+            folders: entry.passwordEntity.getDirArray(),
+            cached: PasswordMetadataCache.shared.metadata(for: entry.passwordEntity.path),
+            layout: passModel.rowLayout
+        )
+    }
+
     var body: some View {
         // Reading the token makes the detail refresh when a display setting changes.
         let _ = passModel.detailDisplayToken
+        let display = rowDisplay
         List {
             Section {
                 DetailHero(
-                    title: entry.title,
+                    title: display.title,
                     path: model.path,
-                    folder: entry.passwordEntity.dirText,
+                    folder: display.subtitle,
                     isSynced: entry.isSynced,
                     urlString: model.password?.urlString,
                     hideImages: passModel.hideImages
@@ -46,7 +57,7 @@ struct PasswordDetailView: View {
                 fieldSections
             }
         }
-        .navigationTitle(entry.title)
+        .navigationTitle(display.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
