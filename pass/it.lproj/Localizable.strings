@@ -347,3 +347,37 @@ per ottenere la sottochiave pubblica e quella privata di criptazione in questo f
   $ gpg --show-keys subkey
 
 Infine, copiarla in una posizione a cui File abbia accesso.";
+
+// SwiftUI settings
+"About" = "Informazioni";
+"Advanced" = "Avanzate";
+"General" = "Generali";
+"AuthenticationMethod" = "Metodo di autenticazione";
+"BranchName" = "Nome branch";
+"ClearSuggestions" = "Cancella suggerimenti salvati";
+"Clone" = "Clona";
+"DefaultSearchScope" = "Ambito di ricerca predefinito";
+"Email" = "Email";
+"EncryptInAsciiArmored" = "Cripta con armatura ASCII";
+"GitRepositoryURL" = "URL repository Git";
+"GitServer" = "Server Git";
+"GitSignature" = "Firma Git";
+"KeySource" = "Origine della chiave";
+"KeySourceFile" = "File";
+"KeySourceURL" = "URL";
+"KeySourcePaste" = "Incolla";
+"KeySourceQR" = "QR";
+"PGPKey" = "Chiave PGP";
+"SSHKey" = "Chiave SSH";
+"PasscodeLock" = "Codice di blocco";
+"PasscodesDoNotMatch" = "I codici non corrispondono.";
+"PasswordRepository" = "Repository di Password";
+"PasswordStoreData" = "Dati di Password Store";
+"PrivateKey" = "Chiave privata";
+"PrivateKeyURL" = "URL chiave privata";
+"PublicKey" = "Chiave pubblica";
+"PublicKeyURL" = "URL chiave pubblica";
+"SelectFile" = "Scegli file ...";
+"SyncNow" = "Sincronizza ora";
+"Username" = "Nome utente";
+"YubiKeyExplanation" = "Con una YubiKey la chiave PGP privata rimane sulla chiave. Va importata solo la chiave pubblica.";

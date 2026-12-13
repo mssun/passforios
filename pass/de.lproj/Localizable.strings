@@ -351,3 +351,37 @@ können der öffentliche und der private Unterschlüssel im \"ASCII-Armor\"- For
   $ gpg --show-keys subkey
 
 wird überprüft, dass nicht aus Versehen der Unterschlüssel für Authentifizierungen exportiert wurde. Schließlich können die beiden Schlüssel an einem Ort gespeichert werden, der für die Dateien-App zugänglich ist.";
+
+// SwiftUI settings
+"About" = "Über";
+"Advanced" = "Erweitert";
+"General" = "Allgemein";
+"AuthenticationMethod" = "Authentifizierungsmethode";
+"BranchName" = "Name des Branches";
+"ClearSuggestions" = "Gespeicherte Vorschläge löschen";
+"Clone" = "Klonen";
+"DefaultSearchScope" = "Standard-Suchbereich";
+"Email" = "E-Mail";
+"EncryptInAsciiArmored" = "Im ASCII-Format verschlüsseln";
+"GitRepositoryURL" = "URL des Git-Repositorys";
+"GitServer" = "Git-Server";
+"GitSignature" = "Git-Signatur";
+"KeySource" = "Schlüsselquelle";
+"KeySourceFile" = "Datei";
+"KeySourceURL" = "URL";
+"KeySourcePaste" = "Einfügen";
+"KeySourceQR" = "QR";
+"PGPKey" = "PGP-Schlüssel";
+"SSHKey" = "SSH-Schlüssel";
+"PasscodeLock" = "Passwortsperre";
+"PasscodesDoNotMatch" = "Die Passwörter stimmen nicht überein.";
+"PasswordRepository" = "Passwort-Repository";
+"PasswordStoreData" = "Daten im Password Store";
+"PrivateKey" = "Privater Schlüssel";
+"PrivateKeyURL" = "URL des privaten Schlüssels";
+"PublicKey" = "Öffentlicher Schlüssel";
+"PublicKeyURL" = "URL des öffentlichen Schlüssels";
+"SelectFile" = "Datei auswählen ...";
+"SyncNow" = "Jetzt synchronisieren";
+"Username" = "Benutzername";
+"YubiKeyExplanation" = "Mit einem YubiKey bleibt der private PGP-Schlüssel auf dem Schlüssel. Nur der öffentliche Schlüssel muss importiert werden.";

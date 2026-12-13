@@ -352,3 +352,37 @@ to get the public and the encryption private subkeys in this specific format. Us
   $ gpg --show-keys subkey
 
 Finally, copy them to a location accessible by the Files app.";
+
+// SwiftUI settings
+"About" = "About";
+"Advanced" = "Advanced";
+"General" = "General";
+"AuthenticationMethod" = "Authentication Method";
+"BranchName" = "Branch Name";
+"ClearSuggestions" = "Clear Saved Suggestions";
+"Clone" = "Clone";
+"DefaultSearchScope" = "Default Search Scope";
+"Email" = "Email";
+"EncryptInAsciiArmored" = "Encrypt in ASCII-Armored";
+"GitRepositoryURL" = "Git Repository URL";
+"GitServer" = "Git Server";
+"GitSignature" = "Git Signature";
+"KeySource" = "Key Source";
+"KeySourceFile" = "File";
+"KeySourceURL" = "URL";
+"KeySourcePaste" = "Paste";
+"KeySourceQR" = "QR";
+"PGPKey" = "PGP Key";
+"SSHKey" = "SSH Key";
+"PasscodeLock" = "Passcode Lock";
+"PasscodesDoNotMatch" = "The passcodes do not match.";
+"PasswordRepository" = "Password Repository";
+"PasswordStoreData" = "Password Store Data";
+"PrivateKey" = "Private Key";
+"PrivateKeyURL" = "Private Key URL";
+"PublicKey" = "Public Key";
+"PublicKeyURL" = "Public Key URL";
+"SelectFile" = "Select file ...";
+"SyncNow" = "Sync Now";
+"Username" = "Username";
+"YubiKeyExplanation" = "With a YubiKey the private PGP key stays on the key. Only the public key needs to be imported.";
