@@ -32,6 +32,26 @@ enum ModelError: Error, LocalizedError {
     }
 }
 
+/// Remembers answers for the length of one batch operation so the user is asked once, not once per entry.
+final class PassphraseSession: @unchecked Sendable {
+    private let lock = NSLock()
+    private var passphrases: [String: String] = [:]
+    private var storedPin: String?
+
+    var pin: String? {
+        get { lock.withLock { storedPin } }
+        set { lock.withLock { storedPin = newValue } }
+    }
+
+    func passphrase(for keyID: String) -> String? {
+        lock.withLock { passphrases[keyID] }
+    }
+
+    func store(passphrase: String, for keyID: String) {
+        lock.withLock { passphrases[keyID] = passphrase }
+    }
+}
+
 /// Observable facade over `PasswordStore.shared` for the SwiftUI layer.
 @Observable @MainActor
 final class PassModel {
@@ -159,12 +179,12 @@ final class PassModel {
 
     // MARK: - Decrypt, add, edit
 
-    func decrypt(path: String, keyID: String? = nil) async throws -> Password {
+    func decrypt(path: String, keyID: String? = nil, session: PassphraseSession? = nil) async throws -> Password {
         if Defaults.isYubiKeyEnabled, YubiKitDeviceCapabilities.supportsISO7816NFCTags {
-            return try await decryptWithYubiKey(path: path)
+            return try await decryptWithYubiKey(path: path, session: session)
         }
         let store = store
-        let requestPassphrase = makePassphraseHandler()
+        let requestPassphrase = makePassphraseHandler(session: session)
         do {
             return try await Task.detached(priority: .userInitiated) {
                 try store.decrypt(path: path, keyID: keyID, requestPGPKeyPassphrase: requestPassphrase)
@@ -211,9 +231,12 @@ final class PassModel {
     }
 
     // The closure runs on the decrypting thread and blocks it until the user answers.
-    private func makePassphraseHandler() -> (String) -> String {
+    private func makePassphraseHandler(session: PassphraseSession? = nil) -> (String) -> String {
         let prompts = prompts
         return { keyID in
+            if let cached = session?.passphrase(for: keyID) {
+                return cached
+            }
             let title = keyID.isEmpty ? "Passphrase".localize() : "Passphrase".localize() + " (\(keyID.suffix(8)))"
             let keychainKey = AppKeychain.getPGPKeyPassphraseKey(keyID: keyID)
             let answer = prompts.requestText(
@@ -225,18 +248,28 @@ final class PassModel {
             if let answer, Defaults.isRememberPGPPassphraseOn {
                 AppKeychain.shared.add(string: answer, for: keychainKey)
             }
+            if let answer {
+                session?.store(passphrase: answer, for: keyID)
+            }
             return answer ?? ""
         }
     }
 
-    private func decryptWithYubiKey(path: String) async throws -> Password {
+    private func decryptWithYubiKey(path: String, session: PassphraseSession? = nil) async throws -> Password {
         guard let entity = store.fetchPasswordEntity(with: path),
               let encryptedData = try? Data(contentsOf: entity.fileURL(in: store.storeURL)) else {
             throw ModelError.passwordDoesNotExist
         }
-        let answer = await prompts.present(.text(title: "YubiKey PIN", message: "Verify YubiKey OpenPGP PIN.", secure: true))
-        guard case let .text(pin) = answer else {
-            throw ModelError.cancelled
+        let pin: String
+        if let cached = session?.pin {
+            pin = cached
+        } else {
+            let answer = await prompts.present(.text(title: "YubiKey PIN", message: "Verify YubiKey OpenPGP PIN.", secure: true))
+            guard case let .text(entered) = answer else {
+                throw ModelError.cancelled
+            }
+            pin = entered
+            session?.pin = entered
         }
         let decryptedData: Data
         do {

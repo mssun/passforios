@@ -1,35 +1,39 @@
-import FavIcon
 import passKit
 import SwiftUI
 
 struct FaviconView: View {
     let path: String
+    /// True when favicon fetching is turned off: the letter tile is shown and nothing is loaded or downloaded.
     let hideImages: Bool
     var urlString: String?
     var size: CGFloat = 40
 
     @State private var image: UIImage?
 
+    private struct LoadID: Hashable {
+        let urlString: String?
+        let hideImages: Bool
+        let revision: Int
+    }
+
     var body: some View {
-        if !hideImages {
-            Group {
-                if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                } else {
-                    Text(initial)
-                        .font(.system(size: size * 0.45, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(.quaternary)
-                }
+        Group {
+            if let image, !hideImages {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Text(initial)
+                    .font(.system(size: size * 0.45, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.quaternary)
             }
-            .frame(width: size, height: size)
-            .clipShape(RoundedRectangle(cornerRadius: size * 0.25, style: .continuous))
-            .accessibilityHidden(true)
-            .task(id: urlString) { await load() }
         }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.25, style: .continuous))
+        .accessibilityHidden(true)
+        .task(id: LoadID(urlString: urlString, hideImages: hideImages, revision: FaviconFetcher.shared.revision)) { await load() }
     }
 
     private var initial: String {
@@ -38,6 +42,10 @@ struct FaviconView: View {
     }
 
     private func load() async {
+        guard !hideImages else {
+            image = nil
+            return
+        }
         let entity = PasswordStore.shared.fetchPasswordEntity(with: path)
         if let data = entity?.image, let cached = UIImage(data: data) {
             image = cached
@@ -46,38 +54,10 @@ struct FaviconView: View {
         guard let urlString, let entity else {
             return
         }
-        if let downloaded = await download(urlString: Self.normalized(urlString)) {
-            image = downloaded
-            entity.image = downloaded.jpegData(compressionQuality: 1)
+        if let data = await FaviconDownloader.download(urlString: urlString), !Task.isCancelled, !Defaults.isHidePasswordImagesOn {
+            image = UIImage(data: data)
+            entity.image = data
         }
-    }
-
-    private func download(urlString: String) async -> UIImage? {
-        await withCheckedContinuation { continuation in
-            do {
-                try FavIcon.downloadPreferred(urlString) { result in
-                    if case let .success(image) = result {
-                        continuation.resume(returning: image)
-                    } else {
-                        continuation.resume(returning: nil)
-                    }
-                }
-            } catch {
-                continuation.resume(returning: nil)
-            }
-        }
-    }
-
-    // Same rules the detail screen has always used: prefer https, and add a scheme when missing.
-    static func normalized(_ urlString: String) -> String {
-        let lowercased = urlString.lowercased()
-        if lowercased.hasPrefix("http://") {
-            return urlString.replacingOccurrences(of: "http://", with: "https://", options: .caseInsensitive, range: urlString.range(of: "http://"))
-        }
-        if lowercased.hasPrefix("https://") {
-            return urlString
-        }
-        return "https://\(urlString)"
     }
 }
 
