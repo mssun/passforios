@@ -57,7 +57,10 @@ struct RootView: View {
     }
 
     private var settings: some View {
-        LegacySettingsTab()
-            .ignoresSafeArea()
+        SettingsView(qrScanner: Self.keyQRScanner)
+    }
+
+    private static let keyQRScanner: KeyQRScannerBuilder = { check, didFinish, onCancel in
+        AnyView(QRScannerView(validate: check, onScan: { _ in didFinish() }, onCancel: onCancel))
     }
 }
