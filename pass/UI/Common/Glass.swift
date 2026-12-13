@@ -23,8 +23,39 @@ extension View {
         glassBackground(in: Circle(), interactive: interactive)
     }
 
-    func glassCard(cornerRadius: CGFloat = 20) -> some View {
-        glassBackground(in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    func glassCard(cornerRadius: CGFloat = 20, interactive: Bool = false) -> some View {
+        glassBackground(in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous), interactive: interactive)
+    }
+}
+
+// Sibling glass shapes need one container, otherwise each samples the others and a flat layer shows through.
+struct GlassGrouping: ViewModifier {
+    func body(content: Content) -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) {
+            GlassEffectContainer(spacing: 12) { content }
+        } else {
+            content
+        }
+        #else
+        content
+        #endif
+    }
+}
+
+extension View {
+    // Each button is its own system glass shape, so no shared container that could merge neighbours.
+    @ViewBuilder
+    func glassActionButtonStyle() -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) {
+            buttonStyle(.glass).buttonBorderShape(.roundedRectangle(radius: 18))
+        } else {
+            buttonStyle(.plain).glassCard(cornerRadius: 18, interactive: true)
+        }
+        #else
+        buttonStyle(.plain).glassCard(cornerRadius: 18, interactive: true)
+        #endif
     }
 }
 
