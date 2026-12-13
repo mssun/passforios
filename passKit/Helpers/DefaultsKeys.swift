@@ -31,6 +31,10 @@ public enum GitAuthenticationMethod: String, DefaultsSerializable {
     case password, key
 }
 
+public enum RowSubtitle: String, CaseIterable, DefaultsSerializable {
+    case folder, username, url
+}
+
 extension SearchBarScope: DefaultsSerializable {}
 extension PasswordGenerator: DefaultsSerializable {}
 
@@ -64,6 +68,7 @@ public extension DefaultsKeys {
     var isEnableGPGIDOn: DefaultsKey<Bool> { DefaultsKey("isEnableGPGIDOn", defaultValue: false) }
     var isShowFolderOn: DefaultsKey<Bool> { DefaultsKey("isShowFolderOn", defaultValue: true) }
     var isHidePasswordImagesOn: DefaultsKey<Bool> { DefaultsKey("isHidePasswordImagesOn", defaultValue: false) }
+    var rowSubtitle: DefaultsKey<RowSubtitle> { DefaultsKey("rowSubtitle", defaultValue: RowSubtitle.folder) }
     var searchDefault: DefaultsKey<SearchBarScope?> { DefaultsKey("searchDefault", defaultValue: .all) }
     var passwordGenerator: DefaultsKey<PasswordGenerator> { DefaultsKey("passwordGenerator", defaultValue: PasswordGenerator()) }
 
