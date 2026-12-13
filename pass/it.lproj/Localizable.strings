@@ -398,3 +398,5 @@ Infine, copiarla in una posizione a cui File abbia accesso.";
 "SyncNow" = "Sincronizza ora";
 "Username" = "Nome utente";
 "YubiKeyExplanation" = "Con una YubiKey la chiave PGP privata rimane sulla chiave. Va importata solo la chiave pubblica.";
+"GitDiagnostics" = "Diagnostica Git";
+"GitDiagnosticsCopy" = "Copia";

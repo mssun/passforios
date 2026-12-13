@@ -402,3 +402,5 @@ wird überprüft, dass nicht aus Versehen der Unterschlüssel für Authentifizie
 "SyncNow" = "Jetzt synchronisieren";
 "Username" = "Benutzername";
 "YubiKeyExplanation" = "Mit einem YubiKey bleibt der private PGP-Schlüssel auf dem Schlüssel. Nur der öffentliche Schlüssel muss importiert werden.";
+"GitDiagnostics" = "Git-Diagnose";
+"GitDiagnosticsCopy" = "Kopieren";

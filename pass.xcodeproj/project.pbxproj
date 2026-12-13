@@ -236,6 +236,8 @@
 		D46E28E230478FFCAD9B45D8 /* SecureRevealField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC99A2C41CA4F81B1ECEE8E /* SecureRevealField.swift */; };
 		5C21C6CB9F506D9471ADA806 /* PromptCenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */; };
 		49FFB3D94C7303743ED14D69 /* PassModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF22D7F8A3155FF8897223A /* PassModel.swift */; };
+		537390D49B9AC22E6A1BB60B /* LocalCommitCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82AD04B1A5CFCE9617A53ABC /* LocalCommitCount.swift */; };
+		B686C09ED28B1F623F601C65 /* GitDiagnosticsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32937E04438498B9322429C7 /* GitDiagnosticsModel.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* PasswordMetadataCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A60718293A4B5D /* PasswordMetadataCache.swift */; };
 		A2B3C4D5E6F70819293A4B5C /* RowDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A70819293A4B5D /* RowDisplay.swift */; };
 		FAD3C034CCEF29EB3842BB77 /* PasswordTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 863B8E18AC58127596FBAAEE /* PasswordTree.swift */; };
@@ -266,6 +268,7 @@
 		60F7DB07C5BC22E512E74E98 /* RawPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D411F282BAA5183875C7B128 /* RawPasswordView.swift */; };
 		15AB0078AA71FB440DAFEC5F /* SyncButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C76F133D48CE13DE2EBD1394 /* SyncButton.swift */; };
 		5B3E24C327C4129F2F939D69 /* AboutRepositoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5FECB00BF8028CE5FF1409 /* AboutRepositoryView.swift */; };
+		211DDF0335F7EACB43B8F148 /* GitDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE5A1C338DEE28B89EF02313 /* GitDiagnosticsView.swift */; };
 		182459650F704D46D01B04FF /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4141559A0CDF18C8E303DE /* AboutView.swift */; };
 		44CCBE219F5A96F20E72ABBD /* AdvancedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32AEDD9B2CFC7037CE896AC5 /* AdvancedSettingsView.swift */; };
 		DCE452C8AB5AE26DA343A1C8 /* CommitLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3845CBA6B4DD0D75DE633A6F /* CommitLogsView.swift */; };
@@ -601,6 +604,8 @@
 		5FC99A2C41CA4F81B1ECEE8E /* SecureRevealField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureRevealField.swift; sourceTree = "<group>"; };
 		103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCenterTests.swift; sourceTree = "<group>"; };
 		BEF22D7F8A3155FF8897223A /* PassModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassModel.swift; sourceTree = "<group>"; };
+		82AD04B1A5CFCE9617A53ABC /* LocalCommitCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCommitCount.swift; sourceTree = "<group>"; };
+		32937E04438498B9322429C7 /* GitDiagnosticsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitDiagnosticsModel.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5A60718293A4B5D /* PasswordMetadataCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordMetadataCache.swift; sourceTree = "<group>"; };
 		B2C3D4E5F6A70819293A4B5D /* RowDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowDisplay.swift; sourceTree = "<group>"; };
 		863B8E18AC58127596FBAAEE /* PasswordTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordTree.swift; sourceTree = "<group>"; };
@@ -631,6 +636,7 @@
 		D411F282BAA5183875C7B128 /* RawPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RawPasswordView.swift; sourceTree = "<group>"; };
 		C76F133D48CE13DE2EBD1394 /* SyncButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncButton.swift; sourceTree = "<group>"; };
 		BB5FECB00BF8028CE5FF1409 /* AboutRepositoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutRepositoryView.swift; sourceTree = "<group>"; };
+		BE5A1C338DEE28B89EF02313 /* GitDiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitDiagnosticsView.swift; sourceTree = "<group>"; };
 		CA4141559A0CDF18C8E303DE /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		32AEDD9B2CFC7037CE896AC5 /* AdvancedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsView.swift; sourceTree = "<group>"; };
 		3845CBA6B4DD0D75DE633A6F /* CommitLogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitLogsView.swift; sourceTree = "<group>"; };
@@ -1286,6 +1292,8 @@
 			isa = PBXGroup;
 			children = (
 				BEF22D7F8A3155FF8897223A /* PassModel.swift */,
+				82AD04B1A5CFCE9617A53ABC /* LocalCommitCount.swift */,
+				32937E04438498B9322429C7 /* GitDiagnosticsModel.swift */,
 				B1C2D3E4F5A60718293A4B5D /* PasswordMetadataCache.swift */,
 				B2C3D4E5F6A70819293A4B5D /* RowDisplay.swift */,
 				6FF4A3A821EF57BB5B1435E5 /* FaviconFetcher.swift */,
@@ -1346,6 +1354,7 @@
 			isa = PBXGroup;
 			children = (
 				BB5FECB00BF8028CE5FF1409 /* AboutRepositoryView.swift */,
+				BE5A1C338DEE28B89EF02313 /* GitDiagnosticsView.swift */,
 				CA4141559A0CDF18C8E303DE /* AboutView.swift */,
 				32AEDD9B2CFC7037CE896AC5 /* AdvancedSettingsView.swift */,
 				3845CBA6B4DD0D75DE633A6F /* CommitLogsView.swift */,
@@ -2027,6 +2036,8 @@
 				E86D1E0074A558E5B346A04A /* FaviconView.swift in Sources */,
 				D46E28E230478FFCAD9B45D8 /* SecureRevealField.swift in Sources */,
 				49FFB3D94C7303743ED14D69 /* PassModel.swift in Sources */,
+				537390D49B9AC22E6A1BB60B /* LocalCommitCount.swift in Sources */,
+				B686C09ED28B1F623F601C65 /* GitDiagnosticsModel.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* PasswordMetadataCache.swift in Sources */,
 				A2B3C4D5E6F70819293A4B5C /* RowDisplay.swift in Sources */,
 				8E68BCD8C47B40145444B833 /* FaviconFetcher.swift in Sources */,
@@ -2051,6 +2062,7 @@
 				60F7DB07C5BC22E512E74E98 /* RawPasswordView.swift in Sources */,
 				15AB0078AA71FB440DAFEC5F /* SyncButton.swift in Sources */,
 				5B3E24C327C4129F2F939D69 /* AboutRepositoryView.swift in Sources */,
+				211DDF0335F7EACB43B8F148 /* GitDiagnosticsView.swift in Sources */,
 				182459650F704D46D01B04FF /* AboutView.swift in Sources */,
 				44CCBE219F5A96F20E72ABBD /* AdvancedSettingsView.swift in Sources */,
 				DCE452C8AB5AE26DA343A1C8 /* CommitLogsView.swift in Sources */,

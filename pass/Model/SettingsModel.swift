@@ -16,6 +16,7 @@ enum SettingsRoute: Hashable {
     case advanced
     case about
     case aboutRepository
+    case gitDiagnostics
     case openSourceComponents
     case specialThanks
 
@@ -30,7 +31,7 @@ enum SettingsRoute: Hashable {
             [.advanced]
         case .aboutRepository:
             [.general]
-        case .commitLogs:
+        case .commitLogs, .gitDiagnostics:
             [.general, .aboutRepository]
         case .openSourceComponents, .specialThanks:
             [.about]

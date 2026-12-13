@@ -70,6 +70,8 @@ struct SettingsView: View {
             GitConfigSettingsView()
         case .commitLogs:
             CommitLogsView()
+        case .gitDiagnostics:
+            GitDiagnosticsView(passModel: passModel)
         case .pgpKey:
             PGPKeySettingsView()
         case .importPGPKey:

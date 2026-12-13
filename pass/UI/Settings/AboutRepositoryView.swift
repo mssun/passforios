@@ -23,6 +23,7 @@ struct AboutRepositoryView: View {
                     LabeledContent("LastSynced".localize(), value: statistics.lastSynced)
                     LabeledContent("Commits".localize(), value: statistics.commits)
                     NavigationLink("CommitLogs".localize(), value: SettingsRoute.commitLogs)
+                    NavigationLink("GitDiagnostics".localize(), value: SettingsRoute.gitDiagnostics)
                 }
             }
         }

@@ -403,3 +403,5 @@ Finally, copy them to a location accessible by the Files app.";
 "SyncNow" = "Sync Now";
 "Username" = "Username";
 "YubiKeyExplanation" = "With a YubiKey the private PGP key stays on the key. Only the public key needs to be imported.";
+"GitDiagnostics" = "Git Diagnostics";
+"GitDiagnosticsCopy" = "Copy";
