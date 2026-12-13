@@ -243,6 +243,10 @@
 		1C64306E6BF6815B91B2EBC2 /* PasswordDetailModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBC5B372B3582D1B7BF5BAB /* PasswordDetailModelTests.swift */; };
 		951E29759B3642F245E90894 /* PasswordEditorModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */; };
 		3FF5B0A00811863E09C63B7B /* PersistenceController+UnitTestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399318AAB0B63C21903617C5 /* PersistenceController+UnitTestHelpers.swift */; };
+		172B30FC125BD5C68DC69F93 /* PassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6774743EA7ED20DEAA250A06 /* PassApp.swift */; };
+		8B3C5C2AC7C83DD4203124AF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D060E876A72DFB42EA6475 /* SceneDelegate.swift */; };
+		6930B6DFFD4BE7D276B83F69 /* LegacyRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3259F97AE1D6955C3BAE6E /* LegacyRootView.swift */; };
+		49EA6F685C4FBE901D17F61E /* PrivacyCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99731A2F43954AA7BC5AA56F /* PrivacyCover.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -566,6 +570,10 @@
 		2CBC5B372B3582D1B7BF5BAB /* PasswordDetailModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordDetailModelTests.swift; sourceTree = "<group>"; };
 		FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordEditorModelTests.swift; sourceTree = "<group>"; };
 		399318AAB0B63C21903617C5 /* PersistenceController+UnitTestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController+UnitTestHelpers.swift; sourceTree = "<group>"; };
+		6774743EA7ED20DEAA250A06 /* PassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassApp.swift; sourceTree = "<group>"; };
+		D8D060E876A72DFB42EA6475 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		2F3259F97AE1D6955C3BAE6E /* LegacyRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyRootView.swift; sourceTree = "<group>"; };
+		99731A2F43954AA7BC5AA56F /* PrivacyCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyCover.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1160,6 +1168,7 @@
 				DC917BE21E2E8231000FDF54 /* Info.plist */,
 				3A9053B5B3A169E121EFE1A4 /* UI */,
 				B5C4770DE7185BC875691A4E /* Model */,
+				1C6A5DEF737D2DEDD386947E /* App */,
 			);
 			path = pass;
 			sourceTree = "<group>";
@@ -1212,6 +1221,17 @@
 				399318AAB0B63C21903617C5 /* PersistenceController+UnitTestHelpers.swift */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		1C6A5DEF737D2DEDD386947E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6774743EA7ED20DEAA250A06 /* PassApp.swift */,
+				D8D060E876A72DFB42EA6475 /* SceneDelegate.swift */,
+				2F3259F97AE1D6955C3BAE6E /* LegacyRootView.swift */,
+				99731A2F43954AA7BC5AA56F /* PrivacyCover.swift */,
+			);
+			path = App;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1875,6 +1895,10 @@
 				FAD3C034CCEF29EB3842BB77 /* PasswordTree.swift in Sources */,
 				C8D47C7048FCB2E647D5B90E /* PasswordDetailModel.swift in Sources */,
 				269563BC53D50E9F59A2A654 /* PasswordEditorModel.swift in Sources */,
+				172B30FC125BD5C68DC69F93 /* PassApp.swift in Sources */,
+				8B3C5C2AC7C83DD4203124AF /* SceneDelegate.swift in Sources */,
+				6930B6DFFD4BE7D276B83F69 /* LegacyRootView.swift in Sources */,
+				49EA6F685C4FBE901D17F61E /* PrivacyCover.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
