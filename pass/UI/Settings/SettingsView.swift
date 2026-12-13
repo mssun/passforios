@@ -78,6 +78,12 @@ struct SettingsView: View {
             SSHKeySettingsView()
         case .importSSHKey:
             KeyImportFlowView(kind: .sshPrivate, qrScanner: qrScanner)
+        case .general:
+            GeneralSettingsView()
+        case .passcode:
+            PasscodeSettingsView()
+        case .advanced:
+            AdvancedSettingsView()
         default:
             Text(String(describing: route))
         }
