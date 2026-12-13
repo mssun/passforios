@@ -278,6 +278,8 @@
 		BD039D08803B19F0EAC4580E /* SSHKeySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED90F34F1C622F67F1A605A3 /* SSHKeySettingsView.swift */; };
 		C4FE1A571A8EC82F7E58782D /* SyncStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D11D63BD4B6A67BF139520C /* SyncStatusCard.swift */; };
 		2FCDCE523563FD942D26F831 /* KeyImportModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 337154954A85B9842E8C8496 /* KeyImportModelTests.swift */; };
+		8F84479105B7741FB3EFE036 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7809D3C79C92BC83C294C5 /* RootView.swift */; };
+		0E9AFAA3537C698062BEADCD /* PasswordsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D947E9124E97B3A97CD1405 /* PasswordsTab.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -636,6 +638,8 @@
 		ED90F34F1C622F67F1A605A3 /* SSHKeySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeySettingsView.swift; sourceTree = "<group>"; };
 		9D11D63BD4B6A67BF139520C /* SyncStatusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatusCard.swift; sourceTree = "<group>"; };
 		337154954A85B9842E8C8496 /* KeyImportModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyImportModelTests.swift; sourceTree = "<group>"; };
+		3B7809D3C79C92BC83C294C5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4D947E9124E97B3A97CD1405 /* PasswordsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordsTab.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1241,6 +1245,7 @@
 				8DAE269E243A0273FB031793 /* Common */,
 				AF48361DD3F7943FB1E64997 /* Passwords */,
 				95FC7635151C5FBA55410919 /* Settings */,
+				3B7809D3C79C92BC83C294C5 /* RootView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -1317,6 +1322,7 @@
 				4790BC7F139D71030FD1CA1C /* PasswordRow.swift */,
 				D411F282BAA5183875C7B128 /* RawPasswordView.swift */,
 				C76F133D48CE13DE2EBD1394 /* SyncButton.swift */,
+				4D947E9124E97B3A97CD1405 /* PasswordsTab.swift */,
 			);
 			path = Passwords;
 			sourceTree = "<group>";
@@ -2039,6 +2045,8 @@
 				ED45A99C65DFBE0687600B71 /* SpecialThanksView.swift in Sources */,
 				BD039D08803B19F0EAC4580E /* SSHKeySettingsView.swift in Sources */,
 				C4FE1A571A8EC82F7E58782D /* SyncStatusCard.swift in Sources */,
+				8F84479105B7741FB3EFE036 /* RootView.swift in Sources */,
+				0E9AFAA3537C698062BEADCD /* PasswordsTab.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

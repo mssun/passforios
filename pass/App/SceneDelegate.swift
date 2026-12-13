@@ -49,35 +49,10 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
             return false
         }
         PassModel.shared.selectedTab = .passwords
-        popLegacyPasswordsToRoot()
         // Give the list time to appear (cold launch) before asking it to focus the search field.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
             NotificationCenter.default.post(name: .passwordSearch, object: nil)
         }
         return true
-    }
-
-    private func popLegacyPasswordsToRoot() {
-        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
-        guard let tabBarController = windows.lazy.compactMap({ Self.findTabBarController(in: $0.rootViewController) }).first else {
-            return
-        }
-        tabBarController.selectedIndex = 0
-        (tabBarController.selectedViewController as? UINavigationController)?.popToRootViewController(animated: false)
-    }
-
-    private static func findTabBarController(in controller: UIViewController?) -> UITabBarController? {
-        guard let controller else {
-            return nil
-        }
-        if let tabBarController = controller as? UITabBarController {
-            return tabBarController
-        }
-        for child in controller.children {
-            if let found = findTabBarController(in: child) {
-                return found
-            }
-        }
-        return findTabBarController(in: controller.presentedViewController)
     }
 }

@@ -7,7 +7,9 @@ import UserNotifications
 struct PasswordListView: View {
     @Binding var path: [PasswordTableEntry]
     var parent: PasswordTableEntry?
+    var focusSearchOnAppear = false
 
+    @Environment(\.openPassword) private var openPassword
     private let model = PassModel.shared
     @State private var isSearchPresented = false
     @State private var editorFolder: EditorRequest?
@@ -25,9 +27,10 @@ struct PasswordListView: View {
         let folder: String
     }
 
-    init(path: Binding<[PasswordTableEntry]>, parent: PasswordTableEntry? = nil) {
+    init(path: Binding<[PasswordTableEntry]>, parent: PasswordTableEntry? = nil, focusSearchOnAppear: Bool = false) {
         _path = path
         self.parent = parent
+        self.focusSearchOnAppear = focusSearchOnAppear
         parentPath = parent?.passwordEntity.path
         parentTitle = parent?.title
     }
@@ -94,6 +97,11 @@ struct PasswordListView: View {
                 path.removeAll()
             }
         }
+        .onAppear {
+            if focusSearchOnAppear, parent == nil {
+                isSearchPresented = true
+            }
+        }
         .task {
             if parent == nil {
                 await Self.requestNotificationPermission()
@@ -147,7 +155,11 @@ struct PasswordListView: View {
             Task { await prompts.present(.error("PgpKeyNotSet.".localize(), title: "CannotShowPassword".localize())) }
             return
         }
-        path.append(entry)
+        if let openPassword {
+            openPassword(entry)
+        } else {
+            path.append(entry)
+        }
     }
 
     private func copyPassword(of entry: PasswordTableEntry, keyID: String? = nil) async {
@@ -229,6 +241,7 @@ struct PasswordListView: View {
                 Text("NoPasswordStore.".localize())
             } actions: {
                 Button("Settings".localize()) {
+                    SettingsModel.shared.open(.gitRepository)
                     model.selectedTab = .settings
                 }
             }

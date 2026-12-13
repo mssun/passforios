@@ -18,8 +18,7 @@ private struct PassRootView: View {
     @State private var hasBeenActive = false
 
     var body: some View {
-        LegacyRootView()
-            .ignoresSafeArea()
+        RootView()
             .toastHost()
             .promptHost()
             .overlay {

@@ -27,6 +27,7 @@ struct KeyChoiceRequest: Identifiable {
     static func make(onPick: @escaping (String) -> Void, onCancel: @escaping () -> Void) -> KeyChoiceRequest? {
         let keyIDs = (try? PGPAgent.shared.getShortKeyID()) ?? []
         guard !keyIDs.isEmpty else {
+            SettingsModel.shared.open(.pgpKey)
             PassModel.shared.selectedTab = .settings
             onCancel()
             return nil
