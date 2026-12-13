@@ -48,7 +48,7 @@ final class PassModel {
     private(set) var hideImages = Defaults.isHidePasswordImagesOn
     private(set) var syncState: SyncState = .idle
     private(set) var lastSyncedText: String
-    private(set) var numberOfLocalCommits: Int
+    private(set) var numberOfLocalCommits: Int?
     private(set) var revision = 0
     private(set) var searchRequestToken = 0
     private(set) var detailDiscardToken = 0
@@ -69,7 +69,7 @@ final class PassModel {
         self.toasts = toasts ?? .shared
         self.prompts = prompts ?? .shared
         self.lastSyncedText = store.lastSyncedTimeString
-        self.numberOfLocalCommits = store.numberOfLocalCommits
+        self.numberOfLocalCommits = store.localCommitCount()
         observeNotifications(on: notificationCenter)
     }
 
@@ -129,7 +129,7 @@ final class PassModel {
 
     private func refreshSyncInfo() {
         lastSyncedText = store.lastSyncedTimeString
-        numberOfLocalCommits = store.numberOfLocalCommits
+        numberOfLocalCommits = store.localCommitCount()
     }
 
     // MARK: - Notifications
@@ -280,7 +280,7 @@ final class PassModel {
                         MainActor.assumeIsolated { toasts.progress(value, text: "PullingFromRemoteRepository".localize()) }
                     }
                 }
-                if store.numberOfLocalCommits > 0 {
+                if (store.localCommitCount() ?? 0) > 0 {
                     let pushOptions = credential.getCredentialOptions(passwordProvider: promptForPassword)
                     try store.pushRepository(options: pushOptions) { current, total, _, _ in
                         let value = Float(current) / Float(total)

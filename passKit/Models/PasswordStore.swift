@@ -66,6 +66,10 @@ public class PasswordStore {
         (try? getLocalCommits()).map(\.count) ?? 0
     }
 
+    public func numberOfLocalCommitsThrowing() throws -> Int {
+        try getLocalCommits().count
+    }
+
     public var lastSyncedTime: Date? {
         Defaults.lastSyncedTime
     }

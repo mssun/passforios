@@ -182,7 +182,7 @@ struct PasswordListView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
-            if model.numberOfLocalCommits > 0 || model.filter == .unsynced {
+            if (model.numberOfLocalCommits ?? 0) > 0 || model.filter == .unsynced {
                 Menu {
                     Picker("Filter", selection: Binding(get: { model.filter }, set: { model.filter = $0 })) {
                         Text("All Passwords").tag(ListFilter.all)

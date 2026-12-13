@@ -16,8 +16,8 @@ struct SyncButton: View {
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if model.numberOfLocalCommits > 0 {
-                    Text("\(model.numberOfLocalCommits)")
+                if let count = model.numberOfLocalCommits, count > 0 {
+                    Text("\(count)")
                         .font(.caption2.bold())
                         .foregroundStyle(.white)
                         .padding(.horizontal, 5)
