@@ -122,13 +122,13 @@ struct PasswordListView: View {
     private func row(for entry: PasswordTableEntry) -> some View {
         if entry.isDir {
             NavigationLink(value: entry) {
-                PasswordRow(entry: entry, hideImages: model.hideImages)
+                PasswordRow(entry: entry, hideImages: model.hideImages, subtitleMode: model.rowSubtitle)
             }
         } else {
             Button {
                 open(entry)
             } label: {
-                PasswordRow(entry: entry, hideImages: model.hideImages)
+                PasswordRow(entry: entry, hideImages: model.hideImages, subtitleMode: model.rowSubtitle)
             }
             .tint(.primary)
             .swipeActions(edge: .leading) {

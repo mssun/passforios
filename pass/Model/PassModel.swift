@@ -66,6 +66,7 @@ final class PassModel {
 
     private(set) var showFolders = Defaults.isShowFolderOn
     private(set) var hideImages = Defaults.isHidePasswordImagesOn
+    private(set) var rowSubtitle = Defaults.rowSubtitle
     private(set) var syncState: SyncState = .idle
     private(set) var lastSyncedText: String
     private(set) var numberOfLocalCommits: Int?
@@ -129,6 +130,8 @@ final class PassModel {
     func reload() {
         showFolders = Defaults.isShowFolderOn
         hideImages = Defaults.isHidePasswordImagesOn
+        rowSubtitle = Defaults.rowSubtitle
+        pruneMetadata()
         refreshSyncInfo()
         sectionCache.removeAll()
         revision += 1
@@ -147,6 +150,15 @@ final class PassModel {
         return store.fetchPasswordEntityCoreData(parent: parent)
     }
 
+    /// Deleted and renamed entries leave stale paths behind in the metadata cache.
+    private func pruneMetadata() {
+        guard rowSubtitle != .folder, !PasswordMetadataCache.shared.isEmpty else {
+            return
+        }
+        let paths = Set(store.fetchPasswordEntityCoreData(withDir: false).filter { !$0.isDir }.map(\.path))
+        PasswordMetadataCache.shared.prune(keeping: paths)
+    }
+
     private func refreshSyncInfo() {
         lastSyncedText = store.lastSyncedTimeString
         numberOfLocalCommits = store.localCommitCount()
@@ -156,7 +168,10 @@ final class PassModel {
 
     private func observeNotifications(on center: NotificationCenter) {
         observe(.passwordStoreUpdated, on: center) { $0.reload() }
-        observe(.passwordStoreErased, on: center) { $0.reload() }
+        observe(.passwordStoreErased, on: center) {
+            PasswordMetadataCache.shared.removeAll()
+            $0.reload()
+        }
         observe(.passwordStoreChangeDiscarded, on: center) { $0.detailDiscardToken += 1 }
         observe(.passwordStoreSyncSucceeded, on: center) { $0.refreshSyncInfo() }
         observe(.passwordDisplaySettingChanged, on: center) { $0.reload() }

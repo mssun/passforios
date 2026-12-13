@@ -45,6 +45,16 @@ final class GeneralSettingsModel {
         }
     }
 
+    var rowSubtitle = Defaults.rowSubtitle {
+        didSet {
+            Defaults.rowSubtitle = rowSubtitle
+            if rowSubtitle == .folder {
+                PasswordMetadataCache.shared.removeAll()
+            }
+            NotificationCenter.default.post(name: .passwordDisplaySettingChanged, object: nil)
+        }
+    }
+
     var hideUnknownFields = Defaults.isHideUnknownOn {
         didSet {
             Defaults.isHideUnknownOn = hideUnknownFields
@@ -100,6 +110,23 @@ struct GeneralSettingsView: View {
                     ForEach(SearchBarScope.allCases, id: \.self) { scope in
                         Text(scope.localizedName).tag(scope)
                     }
+                }
+            }
+
+            Section {
+                Picker("RowSubtitle".localize(), selection: $model.rowSubtitle) {
+                    ForEach(RowSubtitle.allCases, id: \.self) { option in
+                        Text(option.localizedName).tag(option)
+                    }
+                }
+                if model.rowSubtitle != .folder {
+                    Button("ClearCachedMetadata".localize(), role: .destructive) {
+                        PasswordMetadataCache.shared.removeAll()
+                    }
+                }
+            } footer: {
+                if model.rowSubtitle != .folder {
+                    Text("RowSubtitleFooter.".localize())
                 }
             }
 
@@ -193,5 +220,15 @@ private struct FetchAllFaviconsSection: View {
         case .stopped: "FaviconResultStopped."
         }
         return String(format: key.localize(), progress.fetched, progress.failed, progress.skipped)
+    }
+}
+
+private extension RowSubtitle {
+    var localizedName: String {
+        switch self {
+        case .folder: "RowSubtitleFolder".localize()
+        case .username: "RowSubtitleUsername".localize()
+        case .url: "RowSubtitleURL".localize()
+        }
     }
 }

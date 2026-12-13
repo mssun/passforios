@@ -4,6 +4,16 @@ import SwiftUI
 struct PasswordRow: View {
     let entry: PasswordTableEntry
     let hideImages: Bool
+    var subtitleMode: RowSubtitle = .folder
+
+    private var subtitle: String {
+        let cache = PasswordMetadataCache.shared
+        return subtitleMode.text(
+            name: entry.passwordEntity.name,
+            folders: entry.passwordEntity.getDirArray(),
+            metadata: cache.metadata(for: entry.passwordEntity.path)
+        )
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -12,8 +22,8 @@ struct PasswordRow: View {
                 Text(entry.title)
                     .font(entry.isDir ? .body.weight(.medium) : .body)
                     .lineLimit(1)
-                if !entry.isDir, !entry.categoryText.isEmpty {
-                    Text(entry.categoryText)
+                if !entry.isDir, !subtitle.isEmpty {
+                    Text(subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
