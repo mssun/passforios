@@ -248,6 +248,36 @@
 		8B3C5C2AC7C83DD4203124AF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D060E876A72DFB42EA6475 /* SceneDelegate.swift */; };
 		6930B6DFFD4BE7D276B83F69 /* LegacyRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3259F97AE1D6955C3BAE6E /* LegacyRootView.swift */; };
 		49EA6F685C4FBE901D17F61E /* PrivacyCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99731A2F43954AA7BC5AA56F /* PrivacyCover.swift */; };
+		666FAE45511A5C528289FA24 /* KeyImportModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265CACD423B7BD33CAAB91A6 /* KeyImportModel.swift */; };
+		D8100F8170D8C64AD80660F4 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A37A0F4CB1AF240B57B6B5C /* SettingsModel.swift */; };
+		36DF978E7E8BC21B2AAF7004 /* DocumentPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9D54EF84AD4BDA22828529 /* DocumentPicker.swift */; };
+		6726D1B28698CDEF3DF07F8C /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9931FC6863500D97E30ACFB6 /* QRScannerView.swift */; };
+		1762B5B57062C457EE7B211E /* DetailHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4841F83DA855A2E93115A5F /* DetailHero.swift */; };
+		86B09B6D0CC3F1910892E956 /* GeneratorCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07E7033712201B98E88413BB /* GeneratorCard.swift */; };
+		80923D43F5F34B2FA230361A /* OTPRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0FB64AD967BA33A81CD3C3 /* OTPRing.swift */; };
+		FE62C59C7ECC1DED32418328 /* PasswordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B52FE7159942B713DC64ACC /* PasswordDetailView.swift */; };
+		A01C41C3CFC9DE4F7D9E604F /* PasswordEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66ADE356604F8BA9708169AA /* PasswordEditorView.swift */; };
+		AA174022FC5260D362B595F0 /* PasswordListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8F66296FA495D82DED9CE2 /* PasswordListView.swift */; };
+		F4918E3AD310FAB0AA1CD592 /* PasswordPrompts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556855A096378A0868C9E55B /* PasswordPrompts.swift */; };
+		A07C4792BE6E36123894A635 /* PasswordRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4790BC7F139D71030FD1CA1C /* PasswordRow.swift */; };
+		60F7DB07C5BC22E512E74E98 /* RawPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D411F282BAA5183875C7B128 /* RawPasswordView.swift */; };
+		15AB0078AA71FB440DAFEC5F /* SyncButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C76F133D48CE13DE2EBD1394 /* SyncButton.swift */; };
+		5B3E24C327C4129F2F939D69 /* AboutRepositoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5FECB00BF8028CE5FF1409 /* AboutRepositoryView.swift */; };
+		182459650F704D46D01B04FF /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4141559A0CDF18C8E303DE /* AboutView.swift */; };
+		44CCBE219F5A96F20E72ABBD /* AdvancedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32AEDD9B2CFC7037CE896AC5 /* AdvancedSettingsView.swift */; };
+		DCE452C8AB5AE26DA343A1C8 /* CommitLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3845CBA6B4DD0D75DE633A6F /* CommitLogsView.swift */; };
+		820DB72FCC97589BEF14A559 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F46AECC80BD583483D1E27 /* GeneralSettingsView.swift */; };
+		1905410D9A9EE1010947BC4F /* GitConfigSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C0D9311AF1D9B83DBE7F75 /* GitConfigSettingsView.swift */; };
+		3B920E1C2CB5150889DE52F2 /* GitRepositorySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41573CE697E23560F63DFA4C /* GitRepositorySettingsView.swift */; };
+		2FAB36A32610EE753FA6DA36 /* KeyImportFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE4AB25CE1DF7D053024061 /* KeyImportFlowView.swift */; };
+		FD84B057A4686E9A3102FE2D /* OpenSourceComponentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F311058FB65E3B00B74787 /* OpenSourceComponentsView.swift */; };
+		C350786C46888F6C2C3637D0 /* PasscodeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA32C1300D53499AA09F06D /* PasscodeSettingsView.swift */; };
+		5B9FA237090FA361E6747EA4 /* PGPKeySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7F5219F4BD3DF831645E74 /* PGPKeySettingsView.swift */; };
+		A29DC0B6E068FB879DE8F865 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A12C4F48FBD8BE24E3A644 /* SettingsView.swift */; };
+		ED45A99C65DFBE0687600B71 /* SpecialThanksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB983436B2B5A2887DEF4252 /* SpecialThanksView.swift */; };
+		BD039D08803B19F0EAC4580E /* SSHKeySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED90F34F1C622F67F1A605A3 /* SSHKeySettingsView.swift */; };
+		C4FE1A571A8EC82F7E58782D /* SyncStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D11D63BD4B6A67BF139520C /* SyncStatusCard.swift */; };
+		2FCDCE523563FD942D26F831 /* KeyImportModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 337154954A85B9842E8C8496 /* KeyImportModelTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -576,6 +606,36 @@
 		D8D060E876A72DFB42EA6475 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		2F3259F97AE1D6955C3BAE6E /* LegacyRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyRootView.swift; sourceTree = "<group>"; };
 		99731A2F43954AA7BC5AA56F /* PrivacyCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyCover.swift; sourceTree = "<group>"; };
+		265CACD423B7BD33CAAB91A6 /* KeyImportModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyImportModel.swift; sourceTree = "<group>"; };
+		8A37A0F4CB1AF240B57B6B5C /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
+		EC9D54EF84AD4BDA22828529 /* DocumentPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentPicker.swift; sourceTree = "<group>"; };
+		9931FC6863500D97E30ACFB6 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		A4841F83DA855A2E93115A5F /* DetailHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailHero.swift; sourceTree = "<group>"; };
+		07E7033712201B98E88413BB /* GeneratorCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratorCard.swift; sourceTree = "<group>"; };
+		9B0FB64AD967BA33A81CD3C3 /* OTPRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPRing.swift; sourceTree = "<group>"; };
+		0B52FE7159942B713DC64ACC /* PasswordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordDetailView.swift; sourceTree = "<group>"; };
+		66ADE356604F8BA9708169AA /* PasswordEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordEditorView.swift; sourceTree = "<group>"; };
+		4C8F66296FA495D82DED9CE2 /* PasswordListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordListView.swift; sourceTree = "<group>"; };
+		556855A096378A0868C9E55B /* PasswordPrompts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordPrompts.swift; sourceTree = "<group>"; };
+		4790BC7F139D71030FD1CA1C /* PasswordRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRow.swift; sourceTree = "<group>"; };
+		D411F282BAA5183875C7B128 /* RawPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RawPasswordView.swift; sourceTree = "<group>"; };
+		C76F133D48CE13DE2EBD1394 /* SyncButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncButton.swift; sourceTree = "<group>"; };
+		BB5FECB00BF8028CE5FF1409 /* AboutRepositoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutRepositoryView.swift; sourceTree = "<group>"; };
+		CA4141559A0CDF18C8E303DE /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		32AEDD9B2CFC7037CE896AC5 /* AdvancedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsView.swift; sourceTree = "<group>"; };
+		3845CBA6B4DD0D75DE633A6F /* CommitLogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitLogsView.swift; sourceTree = "<group>"; };
+		01F46AECC80BD583483D1E27 /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
+		05C0D9311AF1D9B83DBE7F75 /* GitConfigSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitConfigSettingsView.swift; sourceTree = "<group>"; };
+		41573CE697E23560F63DFA4C /* GitRepositorySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitRepositorySettingsView.swift; sourceTree = "<group>"; };
+		BFE4AB25CE1DF7D053024061 /* KeyImportFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyImportFlowView.swift; sourceTree = "<group>"; };
+		71F311058FB65E3B00B74787 /* OpenSourceComponentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenSourceComponentsView.swift; sourceTree = "<group>"; };
+		FAA32C1300D53499AA09F06D /* PasscodeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasscodeSettingsView.swift; sourceTree = "<group>"; };
+		6E7F5219F4BD3DF831645E74 /* PGPKeySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PGPKeySettingsView.swift; sourceTree = "<group>"; };
+		20A12C4F48FBD8BE24E3A644 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		AB983436B2B5A2887DEF4252 /* SpecialThanksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialThanksView.swift; sourceTree = "<group>"; };
+		ED90F34F1C622F67F1A605A3 /* SSHKeySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeySettingsView.swift; sourceTree = "<group>"; };
+		9D11D63BD4B6A67BF139520C /* SyncStatusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatusCard.swift; sourceTree = "<group>"; };
+		337154954A85B9842E8C8496 /* KeyImportModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyImportModelTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1179,6 +1239,8 @@
 			isa = PBXGroup;
 			children = (
 				8DAE269E243A0273FB031793 /* Common */,
+				AF48361DD3F7943FB1E64997 /* Passwords */,
+				95FC7635151C5FBA55410919 /* Settings */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -1191,6 +1253,8 @@
 				799F632331357A6E97F5E2BE /* Glass.swift */,
 				254EC6F3FCA83A87E86D6913 /* FaviconView.swift */,
 				5FC99A2C41CA4F81B1ECEE8E /* SecureRevealField.swift */,
+				EC9D54EF84AD4BDA22828529 /* DocumentPicker.swift */,
+				9931FC6863500D97E30ACFB6 /* QRScannerView.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -1210,6 +1274,8 @@
 				863B8E18AC58127596FBAAEE /* PasswordTree.swift */,
 				EBEA4276C3188931D69E90A1 /* PasswordDetailModel.swift */,
 				0938B42EFF88FF1B309FD588 /* PasswordEditorModel.swift */,
+				265CACD423B7BD33CAAB91A6 /* KeyImportModel.swift */,
+				8A37A0F4CB1AF240B57B6B5C /* SettingsModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1222,6 +1288,7 @@
 				FCB6B9FD1657B5B17DCA1D39 /* PasswordEditorModelTests.swift */,
 				F1A2B3C4D5E60718293A4B6B /* GitRepositoryLocationTests.swift */,
 				399318AAB0B63C21903617C5 /* PersistenceController+UnitTestHelpers.swift */,
+				337154954A85B9842E8C8496 /* KeyImportModelTests.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1235,6 +1302,45 @@
 				99731A2F43954AA7BC5AA56F /* PrivacyCover.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		AF48361DD3F7943FB1E64997 /* Passwords */ = {
+			isa = PBXGroup;
+			children = (
+				A4841F83DA855A2E93115A5F /* DetailHero.swift */,
+				07E7033712201B98E88413BB /* GeneratorCard.swift */,
+				9B0FB64AD967BA33A81CD3C3 /* OTPRing.swift */,
+				0B52FE7159942B713DC64ACC /* PasswordDetailView.swift */,
+				66ADE356604F8BA9708169AA /* PasswordEditorView.swift */,
+				4C8F66296FA495D82DED9CE2 /* PasswordListView.swift */,
+				556855A096378A0868C9E55B /* PasswordPrompts.swift */,
+				4790BC7F139D71030FD1CA1C /* PasswordRow.swift */,
+				D411F282BAA5183875C7B128 /* RawPasswordView.swift */,
+				C76F133D48CE13DE2EBD1394 /* SyncButton.swift */,
+			);
+			path = Passwords;
+			sourceTree = "<group>";
+		};
+		95FC7635151C5FBA55410919 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BB5FECB00BF8028CE5FF1409 /* AboutRepositoryView.swift */,
+				CA4141559A0CDF18C8E303DE /* AboutView.swift */,
+				32AEDD9B2CFC7037CE896AC5 /* AdvancedSettingsView.swift */,
+				3845CBA6B4DD0D75DE633A6F /* CommitLogsView.swift */,
+				01F46AECC80BD583483D1E27 /* GeneralSettingsView.swift */,
+				05C0D9311AF1D9B83DBE7F75 /* GitConfigSettingsView.swift */,
+				41573CE697E23560F63DFA4C /* GitRepositorySettingsView.swift */,
+				BFE4AB25CE1DF7D053024061 /* KeyImportFlowView.swift */,
+				71F311058FB65E3B00B74787 /* OpenSourceComponentsView.swift */,
+				FAA32C1300D53499AA09F06D /* PasscodeSettingsView.swift */,
+				6E7F5219F4BD3DF831645E74 /* PGPKeySettingsView.swift */,
+				20A12C4F48FBD8BE24E3A644 /* SettingsView.swift */,
+				AB983436B2B5A2887DEF4252 /* SpecialThanksView.swift */,
+				ED90F34F1C622F67F1A605A3 /* SSHKeySettingsView.swift */,
+				9D11D63BD4B6A67BF139520C /* SyncStatusCard.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1832,6 +1938,7 @@
 				951E29759B3642F245E90894 /* PasswordEditorModelTests.swift in Sources */,
 				F1A2B3C4D5E60718293A4B6A /* GitRepositoryLocationTests.swift in Sources */,
 				3FF5B0A00811863E09C63B7B /* PersistenceController+UnitTestHelpers.swift in Sources */,
+				2FCDCE523563FD942D26F831 /* KeyImportModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1903,6 +2010,35 @@
 				8B3C5C2AC7C83DD4203124AF /* SceneDelegate.swift in Sources */,
 				6930B6DFFD4BE7D276B83F69 /* LegacyRootView.swift in Sources */,
 				49EA6F685C4FBE901D17F61E /* PrivacyCover.swift in Sources */,
+				666FAE45511A5C528289FA24 /* KeyImportModel.swift in Sources */,
+				D8100F8170D8C64AD80660F4 /* SettingsModel.swift in Sources */,
+				36DF978E7E8BC21B2AAF7004 /* DocumentPicker.swift in Sources */,
+				6726D1B28698CDEF3DF07F8C /* QRScannerView.swift in Sources */,
+				1762B5B57062C457EE7B211E /* DetailHero.swift in Sources */,
+				86B09B6D0CC3F1910892E956 /* GeneratorCard.swift in Sources */,
+				80923D43F5F34B2FA230361A /* OTPRing.swift in Sources */,
+				FE62C59C7ECC1DED32418328 /* PasswordDetailView.swift in Sources */,
+				A01C41C3CFC9DE4F7D9E604F /* PasswordEditorView.swift in Sources */,
+				AA174022FC5260D362B595F0 /* PasswordListView.swift in Sources */,
+				F4918E3AD310FAB0AA1CD592 /* PasswordPrompts.swift in Sources */,
+				A07C4792BE6E36123894A635 /* PasswordRow.swift in Sources */,
+				60F7DB07C5BC22E512E74E98 /* RawPasswordView.swift in Sources */,
+				15AB0078AA71FB440DAFEC5F /* SyncButton.swift in Sources */,
+				5B3E24C327C4129F2F939D69 /* AboutRepositoryView.swift in Sources */,
+				182459650F704D46D01B04FF /* AboutView.swift in Sources */,
+				44CCBE219F5A96F20E72ABBD /* AdvancedSettingsView.swift in Sources */,
+				DCE452C8AB5AE26DA343A1C8 /* CommitLogsView.swift in Sources */,
+				820DB72FCC97589BEF14A559 /* GeneralSettingsView.swift in Sources */,
+				1905410D9A9EE1010947BC4F /* GitConfigSettingsView.swift in Sources */,
+				3B920E1C2CB5150889DE52F2 /* GitRepositorySettingsView.swift in Sources */,
+				2FAB36A32610EE753FA6DA36 /* KeyImportFlowView.swift in Sources */,
+				FD84B057A4686E9A3102FE2D /* OpenSourceComponentsView.swift in Sources */,
+				C350786C46888F6C2C3637D0 /* PasscodeSettingsView.swift in Sources */,
+				5B9FA237090FA361E6747EA4 /* PGPKeySettingsView.swift in Sources */,
+				A29DC0B6E068FB879DE8F865 /* SettingsView.swift in Sources */,
+				ED45A99C65DFBE0687600B71 /* SpecialThanksView.swift in Sources */,
+				BD039D08803B19F0EAC4580E /* SSHKeySettingsView.swift in Sources */,
+				C4FE1A571A8EC82F7E58782D /* SyncStatusCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
