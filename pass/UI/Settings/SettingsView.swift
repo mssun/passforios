@@ -70,6 +70,14 @@ struct SettingsView: View {
             GitConfigSettingsView()
         case .commitLogs:
             CommitLogsView()
+        case .pgpKey:
+            PGPKeySettingsView()
+        case .importPGPKey:
+            KeyImportFlowView(kind: .pgp, qrScanner: qrScanner)
+        case .sshKey:
+            SSHKeySettingsView()
+        case .importSSHKey:
+            KeyImportFlowView(kind: .sshPrivate, qrScanner: qrScanner)
         default:
             Text(String(describing: route))
         }
