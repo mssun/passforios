@@ -229,6 +229,12 @@
 		DCFB77A31E500D9C008DE471 /* PasswordDetailTitleTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = DCFB77A21E500D9C008DE471 /* PasswordDetailTitleTableViewCell.xib */; };
 		DCFB77A71E502DF9008DE471 /* EditPasswordTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFB77A61E502DF9008DE471 /* EditPasswordTableViewController.swift */; };
 		DCFB77A91E502FF6008DE471 /* PasswordEditorTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFB77A81E502FF6008DE471 /* PasswordEditorTableViewController.swift */; };
+		AC27AD37F97E4C2759DCCE28 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D90C6D76FCE949807704223 /* Toast.swift */; };
+		042822BDE4934FD5B4E407AF /* PromptCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E56C9204F55A3889392D5AE /* PromptCenter.swift */; };
+		49538691AA9C0A588524CDF5 /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 799F632331357A6E97F5E2BE /* Glass.swift */; };
+		E86D1E0074A558E5B346A04A /* FaviconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254EC6F3FCA83A87E86D6913 /* FaviconView.swift */; };
+		D46E28E230478FFCAD9B45D8 /* SecureRevealField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC99A2C41CA4F81B1ECEE8E /* SecureRevealField.swift */; };
+		5C21C6CB9F506D9471ADA806 /* PromptCenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -538,6 +544,12 @@
 		DCFB77A21E500D9C008DE471 /* PasswordDetailTitleTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PasswordDetailTitleTableViewCell.xib; sourceTree = "<group>"; };
 		DCFB77A61E502DF9008DE471 /* EditPasswordTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EditPasswordTableViewController.swift; sourceTree = "<group>"; };
 		DCFB77A81E502FF6008DE471 /* PasswordEditorTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PasswordEditorTableViewController.swift; sourceTree = "<group>"; };
+		9D90C6D76FCE949807704223 /* Toast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toast.swift; sourceTree = "<group>"; };
+		0E56C9204F55A3889392D5AE /* PromptCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCenter.swift; sourceTree = "<group>"; };
+		799F632331357A6E97F5E2BE /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
+		254EC6F3FCA83A87E86D6913 /* FaviconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaviconView.swift; sourceTree = "<group>"; };
+		5FC99A2C41CA4F81B1ECEE8E /* SecureRevealField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureRevealField.swift; sourceTree = "<group>"; };
+		103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCenterTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -995,6 +1007,7 @@
 			children = (
 				308800CD24F04E6600E87ED3 /* Models */,
 				DC13B1521E8640810097803F /* Info.plist */,
+				6DE02365AA0AC0C3646D8E25 /* UI */,
 			);
 			path = passTests;
 			sourceTree = "<group>";
@@ -1128,8 +1141,37 @@
 				30BF5ED521ED2434000E4154 /* Localizable.stringsdict */,
 				30EE3A19241E98C1009FBB61 /* Intents.intentdefinition */,
 				DC917BE21E2E8231000FDF54 /* Info.plist */,
+				3A9053B5B3A169E121EFE1A4 /* UI */,
 			);
 			path = pass;
+			sourceTree = "<group>";
+		};
+		3A9053B5B3A169E121EFE1A4 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				8DAE269E243A0273FB031793 /* Common */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		8DAE269E243A0273FB031793 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				9D90C6D76FCE949807704223 /* Toast.swift */,
+				0E56C9204F55A3889392D5AE /* PromptCenter.swift */,
+				799F632331357A6E97F5E2BE /* Glass.swift */,
+				254EC6F3FCA83A87E86D6913 /* FaviconView.swift */,
+				5FC99A2C41CA4F81B1ECEE8E /* SecureRevealField.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		6DE02365AA0AC0C3646D8E25 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				103F33CDA67BDF28D2E6AABB /* PromptCenterTests.swift */,
+			);
+			path = UI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1721,6 +1763,7 @@
 			files = (
 				308800D124F0596300E87ED3 /* QRKeyScannerTest.swift in Sources */,
 				308800CF24F04E9900E87ED3 /* ScannableKeyTypeTest.swift in Sources */,
+				5C21C6CB9F506D9471ADA806 /* PromptCenterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1779,6 +1822,11 @@
 				DC917BD71E2E8231000FDF54 /* AppDelegate.swift in Sources */,
 				DC037CBB1E4DD47B00609409 /* TextFieldTableViewCell.swift in Sources */,
 				DCFB77A91E502FF6008DE471 /* PasswordEditorTableViewController.swift in Sources */,
+				AC27AD37F97E4C2759DCCE28 /* Toast.swift in Sources */,
+				042822BDE4934FD5B4E407AF /* PromptCenter.swift in Sources */,
+				49538691AA9C0A588524CDF5 /* Glass.swift in Sources */,
+				E86D1E0074A558E5B346A04A /* FaviconView.swift in Sources */,
+				D46E28E230478FFCAD9B45D8 /* SecureRevealField.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
