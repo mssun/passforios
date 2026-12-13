@@ -152,6 +152,96 @@ public class GitRepository {
         return try repository.localCommitsRelative(toRemoteBranch: remoteBranch)
     }
 
+    /// Read-only dump of everything the local commit count depends on.
+    public func diagnosticReport(storeURL: URL, configuredBranch: String) -> String {
+        var lines: [String] = []
+        func section(_ title: String) {
+            lines.append("")
+            lines.append("== \(title) ==")
+        }
+        func short(_ oid: GTOID?) -> String {
+            oid.map { String($0.sha.prefix(8)) } ?? "nil"
+        }
+        let dateFormatter = ISO8601DateFormatter()
+
+        section("Store")
+        lines.append("path: \(storeURL.path)")
+        let attributes = try? FileManager.default.attributesOfItem(atPath: storeURL.path)
+        lines.append("created: \((attributes?[.creationDate] as? Date).map(dateFormatter.string) ?? "?")")
+        lines.append("modified: \((attributes?[.modificationDate] as? Date).map(dateFormatter.string) ?? "?")")
+        let gitAttributes = try? FileManager.default.attributesOfItem(atPath: storeURL.appendingPathComponent(".git").path)
+        lines.append(".git created: \((gitAttributes?[.creationDate] as? Date).map(dateFormatter.string) ?? "?")")
+
+        section("HEAD")
+        lines.append("configured branch (Defaults): \(configuredBranch)")
+        lines.append("branch used for counting: \(branchName)")
+        lines.append("HEAD unborn: \(repository.isHEADUnborn), detached: \(repository.isHEADDetached)")
+        do {
+            let head = try repository.headReference()
+            lines.append("HEAD ref: \(head.name) -> \(short(head.targetOID))")
+            if let oid = head.targetOID, let commit = try? repository.lookUpObject(by: oid, objectType: .commit) as? GTCommit {
+                lines.append("HEAD commit: \(commit.messageSummary)")
+            }
+        } catch {
+            lines.append("HEAD error: \(error)")
+        }
+        do {
+            lines.append("currentBranch: \(try repository.currentBranch().name ?? "nil")")
+        } catch {
+            lines.append("currentBranch error: \(error)")
+        }
+
+        section("Remotes")
+        do {
+            for name in try repository.remoteNames() {
+                let remote = try? GTRemote(name: name, in: repository)
+                lines.append("\(name): \(remote?.urlString ?? "?")")
+            }
+        } catch {
+            lines.append("remotes error: \(error)")
+        }
+
+        section("References")
+        do {
+            for name in try repository.referenceNames().sorted() where name.hasPrefix("refs/heads/") || name.hasPrefix("refs/remotes/") {
+                let reference = try? repository.lookUpReference(withName: name)
+                lines.append("\(name) \(short(reference?.targetOID))")
+            }
+        } catch {
+            lines.append("references error: \(error)")
+        }
+
+        section("Local commits")
+        let upstreamName = "origin/\(branchName)"
+        lines.append("upstream (hidden): refs/remotes/\(upstreamName), pushed: current branch (GTRepository localCommitsRelativeToRemoteBranch)")
+        do {
+            let upstream = try repository.lookUpBranch(withName: upstreamName, type: .remote, success: nil)
+            lines.append("upstream oid: \(short(upstream.oid))")
+            let commits = try getLocalCommits()
+            for commit in commits {
+                lines.append("\(short(commit.oid)) \(dateFormatter.string(from: commit.commitDate)) \(commit.messageSummary)")
+            }
+            lines.append("count: \(commits.count)")
+        } catch {
+            lines.append("error: \(error)")
+        }
+
+        section("Reflog HEAD (newest first)")
+        if let reflog = ((try? repository.lookUpReference(withName: "HEAD")) ?? (try? repository.headReference()))?.reflog {
+            lines.append("entries: \(reflog.entryCount)")
+            for index in 0 ..< min(reflog.entryCount, 15) {
+                guard let entry = reflog.entry(at: index) else {
+                    continue
+                }
+                let time = entry.committer?.time.map(dateFormatter.string) ?? "?"
+                lines.append("\(index): \(short(entry.previousOID)) -> \(short(entry.updatedOID)) \(time) \(entry.message ?? "")")
+            }
+        } else {
+            lines.append("unavailable")
+        }
+        return lines.joined(separator: "\n")
+    }
+
     public func numberOfCommits() -> Int {
         Int(repository.numberOfCommits(inCurrentBranch: nil))
     }
