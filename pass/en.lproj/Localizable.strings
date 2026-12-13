@@ -53,6 +53,14 @@
 "ShowFolders"                       = "Show Folders";
 "HidePasswordImages"                = "Hide Password Images";
 "HidePasswordImagesExplanation."    = "Associated favicon images are loaded and shown based upon the URL associated with an entry. Enable this option to hide these images and prevent them from being loaded.";
+"FetchFavicons" = "Fetch Favicons";
+"FetchFaviconsExplanation." = "Icons are downloaded from the website of an entry and shown in lists and details. Turn this off to make no icon requests at all and show a letter tile instead.";
+"FetchAllFavicons" = "Fetch All Favicons";
+"FetchAllFaviconsFooter." = "Downloads icons for entries that have none yet. Entries named like a domain (for example github.com) are used directly. For all others the password file is decrypted once to read its url field, so you may be asked for your passphrase or YubiKey PIN.";
+"FaviconProgress." = "%d of %d";
+"FaviconResult." = "Fetched: %d, failed: %d, skipped: %d";
+"FaviconResultCancelled." = "Cancelled. Fetched: %d, failed: %d, skipped: %d";
+"FaviconResultStopped." = "Stopped after the passphrase request was declined or failed. Fetched: %d, failed: %d, skipped: %d";
 "HideUnknownFields"                 = "Hide Unknown Fields";
 "HideUnknownFieldsExplanation."     = "Only \"key: value\" format in additional fields is supported. Unsupported fields will be given \"unknown\" keys. Turn on this switch to hide unsupported fields.";
 "HideOtpFields"                     = "Hide OTP Fields";

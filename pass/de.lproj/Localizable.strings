@@ -52,6 +52,14 @@
 "ShowFolders"                       = "Ordner anzeigen";
 "HidePasswordImages"                = "Favicons verstecken";
 "HidePasswordImagesExplanation."    = "Favicons werden basierend auf der assoziierten URL geladen und in Passworteinträgen angezeigt. Aktiviere diese Option, um das Laden dieser Bilder zu unterbinden und sie nicht anzuzeigen.";
+"FetchFavicons" = "Favicons laden";
+"FetchFaviconsExplanation." = "Symbole werden von der Webseite eines Eintrags geladen und in Listen und Details angezeigt. Deaktiviere dies, um keine Symbol-Anfragen zu senden und stattdessen einen Buchstaben anzuzeigen.";
+"FetchAllFavicons" = "Alle Favicons laden";
+"FetchAllFaviconsFooter." = "Lädt Symbole für Einträge, die noch keines haben. Einträge, die wie eine Domain heißen (z. B. github.com), werden direkt verwendet. Bei allen anderen wird die Passwortdatei einmal entschlüsselt, um das url-Feld zu lesen; dabei wirst du ggf. nach deiner Passphrase oder YubiKey-PIN gefragt.";
+"FaviconProgress." = "%d von %d";
+"FaviconResult." = "Geladen: %d, fehlgeschlagen: %d, übersprungen: %d";
+"FaviconResultCancelled." = "Abgebrochen. Geladen: %d, fehlgeschlagen: %d, übersprungen: %d";
+"FaviconResultStopped." = "Angehalten, weil die Passphrase-Abfrage abgelehnt wurde oder fehlschlug. Geladen: %d, fehlgeschlagen: %d, übersprungen: %d";
 "HideUnknownFields"                 = "Unbekannte Felder verstecken";
 "HideUnknownFieldsExplanation."     = "Nur das Format \"key: value\" wird für zusätzliche Felder unterstützt. Felder, die nicht in dieser Form vorliegen, bekommen den Namen \"unknown\". Aktiviere diese Option, um solche Felder nicht anzuzeigen.";
 "HideOtpFields"                     = "OTP-Felder verstecken";

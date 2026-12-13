@@ -52,6 +52,14 @@
 "ShowFolders"                       = "Mostra cartelle";
 "HidePasswordImages"                = "Nascondi immagini password";
 "HidePasswordImagesExplanation."    = "Le immagini delle password sono caricate e mostrate in base all'URL associato. Attivando questa opzione tali icone non saranno caricate.";
+"FetchFavicons" = "Scarica favicon";
+"FetchFaviconsExplanation." = "Le icone vengono scaricate dal sito di ogni voce e mostrate negli elenchi e nei dettagli. Disattiva per non fare alcuna richiesta e mostrare una lettera al loro posto.";
+"FetchAllFavicons" = "Scarica tutte le favicon";
+"FetchAllFaviconsFooter." = "Scarica le icone per le voci che non ne hanno ancora una. Le voci con nome simile a un dominio (ad esempio github.com) vengono usate direttamente. Per le altre il file viene decifrato una volta per leggere il campo url, quindi potrebbe essere richiesta la passphrase o il PIN della YubiKey.";
+"FaviconProgress." = "%d di %d";
+"FaviconResult." = "Scaricate: %d, fallite: %d, saltate: %d";
+"FaviconResultCancelled." = "Annullato. Scaricate: %d, fallite: %d, saltate: %d";
+"FaviconResultStopped." = "Interrotto perché la richiesta della passphrase è stata rifiutata o è fallita. Scaricate: %d, fallite: %d, saltate: %d";
 "HideUnknownFields"                 = "Nascondi campi sconosciuti";
 "HideUnknownFieldsExplanation."     = "È supportato solo il formato \"chiave: valore\" per i campi. Ai campi non supportati verrà assegnata la chiave \"Sconosciuto\". Attivando questa opzione non saranno mostrati i campi non supportati.";
 "HideOtpFields"                     = "Nascondi campi OTP";
