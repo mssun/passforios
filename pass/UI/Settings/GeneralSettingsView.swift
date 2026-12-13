@@ -33,9 +33,14 @@ final class GeneralSettingsModel {
         }
     }
 
-    var hidePasswordImages = Defaults.isHidePasswordImagesOn {
+    // Stored under the old app's "hide images" key, so the sense is inverted here.
+    var fetchFavicons = !Defaults.isHidePasswordImagesOn {
         didSet {
-            Defaults.isHidePasswordImagesOn = hidePasswordImages
+            Defaults.isHidePasswordImagesOn = !fetchFavicons
+            if !fetchFavicons {
+                FaviconFetcher.shared.cancel()
+            }
+            NotificationCenter.default.post(name: .passwordDisplaySettingChanged, object: nil)
             NotificationCenter.default.post(name: .passwordDetailDisplaySettingChanged, object: nil)
         }
     }
@@ -83,7 +88,7 @@ struct GeneralSettingsView: View {
             Section {
                 Toggle("EnableGPGID".localize(), isOn: $model.enableGPGID)
                 Toggle("ShowFolders".localize(), isOn: $model.showFolders)
-                explainedToggle("HidePasswordImages", explanation: "HidePasswordImagesExplanation.".localize(), isOn: $model.hidePasswordImages)
+                explainedToggle("FetchFavicons", explanation: "FetchFaviconsExplanation.".localize(), isOn: $model.fetchFavicons)
                 explainedToggle("HideUnknownFields", explanation: "HideUnknownFieldsExplanation.".localize(), isOn: $model.hideUnknownFields)
                 explainedToggle(
                     "HideOtpFields",
@@ -96,6 +101,10 @@ struct GeneralSettingsView: View {
                         Text(scope.localizedName).tag(scope)
                     }
                 }
+            }
+
+            if model.fetchFavicons {
+                FetchAllFaviconsSection()
             }
         }
         .navigationTitle("General".localize())
@@ -113,5 +122,51 @@ struct GeneralSettingsView: View {
             .accessibilityLabel(titleKey.localize())
             Toggle(titleKey.localize(), isOn: isOn)
         }
+    }
+}
+
+@MainActor
+private struct FetchAllFaviconsSection: View {
+    private let fetcher = FaviconFetcher.shared
+
+    var body: some View {
+        Section {
+            switch fetcher.state {
+            case .idle:
+                fetchButton
+            case let .running(progress):
+                VStack(alignment: .leading, spacing: 8) {
+                    ProgressView(value: progress.fraction)
+                    Text("FaviconProgress.".localize(progress.processed, progress.total))
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                Button("Cancel".localize(), role: .cancel) { fetcher.cancel() }
+            case let .finished(progress, ending):
+                Text(summary(progress, ending))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                fetchButton
+            }
+        } footer: {
+            Text("FetchAllFaviconsFooter.".localize())
+        }
+    }
+
+    private var fetchButton: some View {
+        Button("FetchAllFavicons".localize()) {
+            let model = PassModel.shared
+            let session = PassphraseSession()
+            fetcher.start { path in try await model.decrypt(path: path, session: session) }
+        }
+    }
+
+    private func summary(_ progress: FaviconProgress, _ ending: FaviconFetcher.Ending) -> String {
+        let key = switch ending {
+        case .completed: "FaviconResult."
+        case .cancelled: "FaviconResultCancelled."
+        case .stopped: "FaviconResultStopped."
+        }
+        return String(format: key.localize(), progress.fetched, progress.failed, progress.skipped)
     }
 }
