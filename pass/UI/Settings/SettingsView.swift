@@ -84,8 +84,14 @@ struct SettingsView: View {
             PasscodeSettingsView()
         case .advanced:
             AdvancedSettingsView()
-        default:
-            Text(String(describing: route))
+        case .about:
+            AboutView()
+        case .aboutRepository:
+            AboutRepositoryView()
+        case .openSourceComponents:
+            OpenSourceComponentsView()
+        case .specialThanks:
+            SpecialThanksView()
         }
     }
 }
