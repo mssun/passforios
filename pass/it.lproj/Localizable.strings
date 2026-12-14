@@ -346,3 +346,12 @@ per ottenere la sottochiave pubblica e quella privata di criptazione in questo f
   $ gpg --show-keys subkey
 
 Infine, copiarla in una posizione a cui File abbia accesso.";
+
+"AddPasskey" = "Aggiungi passkey";
+"ChoosePasskey" = "Scegli passkey";
+"Continue" = "Continua";
+"UsePasskey" = "Usa passkey";
+"CreatePasskeyForAccount(%@,%@)" = "Creare un passkey per %@ come %@?";
+"UsePasskeyForAccount(%@,%@)" = "Usare %@ per %@?";
+"AuthenticateToCreatePasskey(%@)" = "Autenticati per creare un passkey per %@";
+"AuthenticateToUsePasskey(%@)" = "Autenticati per usare un passkey per %@";

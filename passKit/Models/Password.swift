@@ -132,6 +132,7 @@ public class Password {
                 && title != Constants.LOGIN_KEYWORD
                 && title != Constants.USER_KEYWORD
                 && title != Constants.PASSWORD_KEYWORD
+                && title != "passkey"
                 && (!Constants.isUnknown(title) || !Defaults.isHideUnknownOn)
                 && (!Constants.isOtpKeyword(title) || !Defaults.isHideOTPOn)
         }

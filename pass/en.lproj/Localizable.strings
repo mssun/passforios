@@ -351,3 +351,12 @@ to get the public and the encryption private subkeys in this specific format. Us
   $ gpg --show-keys subkey
 
 Finally, copy them to a location accessible by the Files app.";
+
+"AddPasskey" = "Add Passkey";
+"ChoosePasskey" = "Choose Passkey";
+"Continue" = "Continue";
+"UsePasskey" = "Use Passkey";
+"CreatePasskeyForAccount(%@,%@)" = "Create a passkey for %@ as %@?";
+"UsePasskeyForAccount(%@,%@)" = "Use %@ for %@?";
+"AuthenticateToCreatePasskey(%@)" = "Authenticate to create a passkey for %@";
+"AuthenticateToUsePasskey(%@)" = "Authenticate to use a passkey for %@";
